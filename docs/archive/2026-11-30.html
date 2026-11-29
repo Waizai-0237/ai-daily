@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 行业每日简报 · 2026-11-30</title>
+<style>
+:root{--bg:#f5f6f8;--bg2:#ffffff;--ink:#14182b;--muted:#5f6478;--rule:#e4e7ee;--accent:#1d39c4;--accent2:#cf1322;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px;}
+header.masthead{background:linear-gradient(180deg,#101426 0%,#1a2040 100%);color:#fff;padding:40px 0;position:relative;}
+header.masthead::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));}
+.masthead h1{font-size:2rem;margin:0 0 10px;font-weight:800;}
+.masthead .meta{font-size:0.95rem;color:#c7cde6;display:flex;gap:12px;flex-wrap:wrap;}
+.masthead .lede{margin-top:15px;font-size:0.98rem;color:#d7dcf0;border-left:3px solid var(--accent2);padding-left:14px;}
+.version{font-family:ui-monospace,SFMono-Regular,monospace;font-size:0.78rem;color:#8a92b2;background:rgba(255,255,255,0.06);padding:1px 8px;border-radius:4px;letter-spacing:0.05em;}
+.toolbar{display:flex;gap:12px;margin-top:16px;align-items:center;}
+.toolbar input{flex:1;padding:10px 16px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.08);color:#fff;font-size:0.9rem;outline:none;transition:border-color .2s;}
+.toolbar input::placeholder{color:#8a92b2;}
+.toolbar input:focus{border-color:var(--accent);}
+.archive-link{color:#9aa3c7;text-decoration:none;font-size:0.85rem;white-space:nowrap;padding:10px 14px;border:1px solid rgba(255,255,255,0.15);border-radius:8px;transition:all .2s;}
+.archive-link:hover{color:#fff;border-color:var(--accent);}
+.weekly-link{color:#9aa3c7;text-decoration:none;font-size:0.85rem;white-space:nowrap;padding:10px 14px;border:1px solid rgba(255,255,255,0.15);border-radius:8px;transition:all .2s;}
+.weekly-link:hover{color:#fff;border-color:var(--accent);}
+main{padding:30px 0;}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.strip .cell{background:var(--bg2);border:1px solid var(--rule);border-radius:10px;padding:18px;text-align:center;}
+.strip .cell .n{font-size:1.8rem;font-weight:800;color:var(--accent);}
+.strip .cell .n.red{color:var(--accent2);}
+.strip .cell .n.gray{color:var(--muted);}
+.cat-chart{background:var(--bg2);border:1px solid var(--rule);border-radius:10px;padding:20px 22px;margin-bottom:24px;}
+.chart-title{font-size:0.85rem;color:var(--muted);font-weight:700;margin-bottom:16px;letter-spacing:0.05em;}
+.chart-body{display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
+.legend{flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 20px;min-width:220px;}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:0.85rem;}
+.legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0;}
+.legend-name{color:var(--ink);flex:1;}
+.legend-pct{color:var(--muted);font-family:ui-monospace,monospace;font-weight:600;}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin:34px 0 18px;}
+.sec-head .num{font-size:0.8rem;font-weight:700;color:#fff;background:var(--accent);padding:3px 10px;border-radius:3px;}
+.sec-head h2{font-size:1.4rem;margin:0;font-weight:800;}
+.card{background:var(--bg2);border:1px solid var(--rule);border-radius:10px;padding:20px;margin-bottom:16px;display:grid;grid-template-columns:46px 1fr;gap:18px;}
+.rank{font-size:1.6rem;font-weight:800;color:var(--rule);text-align:center;}
+.card h3{font-size:1.15rem;margin:0 0 8px;}
+.card .land{margin:10px 0;font-size:0.9rem;color:var(--accent);background:#f0f3ff;border-left:3px solid var(--accent);padding:8px 12px;}
+.card .src{font-size:0.8rem;color:var(--muted);border-top:1px dashed var(--rule);padding-top:8px;margin-top:10px;}
+.badge{font-size:0.72rem;font-weight:700;padding:2px 10px;border-radius:20px;letter-spacing:0.02em;color:#fff;white-space:nowrap;}
+.b-fund{background:#0e7d6b;}
+.b-product{background:#1d39c4;}
+.b-paper{background:#6d28d9;}
+.b-open{background:#c2410c;}
+.b-policy{background:#b42318;}
+.b-bigtech{background:#1a2040;}
+.b-industry{background:#0369a1;}
+.b-community{background:#525252;}
+.b-cn{background:#a21caf;}
+.stars{color:#f5a623 !important;font-size:1.1rem;font-weight:bold;letter-spacing:2px;margin-left:auto;white-space:nowrap;}
+.stars .lbl{color:var(--muted);font-size:0.72rem;margin-right:4px;font-weight:normal;letter-spacing:normal;}
+.topline{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px;}
+.brief{background:var(--bg2);border:1px solid var(--rule);border-radius:10px;padding:14px;margin-bottom:10px;display:flex;gap:12px;}
+.brief .num{font-weight:800;color:var(--accent);width:26px;}
+.trend{background:linear-gradient(135deg,#1a2040 0%,#222a52 100%);color:#eef0fa;border-radius:12px;padding:26px;margin-top:20px;}
+.trend h3{color:#fff;margin:0 0 14px;}
+.trend .angle{margin-bottom:16px;}
+.trend .angle .h{font-size:0.8rem;color:#8ea0e8;font-weight:700;margin-bottom:6px;}
+.trend .angle .judgment{color:#fff;font-size:1.05rem;font-weight:600;margin:8px 0;}
+.trend .angle .evidence{color:#d7dcf0;font-size:0.95rem;margin:6px 0;}
+.trend .angle .action{color:#a7f3d0;font-size:0.9rem;margin:6px 0;padding:8px 12px;background:rgba(16,185,129,0.08);border-radius:6px;}
+@media(max-width:640px){.strip{grid-template-columns:repeat(2,1fr);}.card{grid-template-columns:1fr;}.rank{text-align:left;}}
+</style></head><body>
+<header class="masthead"><div class="wrap">
+<h1>AI 行业每日简报 · 2026-11-30</h1>
+<div class="meta"><span>2026年11月30日</span><span>·</span><span>星期一</span><span>·</span><span class="version">V1.8</span></div>
+<p class="lede">今日AI行业呈现多线并进态势：资本向算力基础设施与光互连芯片倾斜，AI安全与伦理争议持续发酵，大厂在AI应用与生态上加速布局。其中，闪科光联获数千万融资，瞄准AI算力连接瓶颈；360与北大合作揭示安全训练“刷分”现象，98.2%成功率暴降至0.2%；腾讯AI赛马机制下WorkBuddy已立，显示大厂内部创新竞争加剧。这些事件背后，共同驱动因素包括算力成本压力从计算转向连接、AI安全从理论走向实证、以及大厂通过内部赛马加速产品落地。未来1-3个月，算力基础设施投资将更注重光互连等细分环节，AI安全评估标准有望趋严，大厂AI应用将进入密集发布期。整体判断：AI行业正从模型层竞争转向基础设施与安全治理的深水区，资本与技术双轮驱动下，务实落地成为主旋律。</p>
+<div class="toolbar">
+<input id="search" type="text" placeholder="🔍 搜索标题、摘要或来源..." />
+<a href="archive/index.html" class="archive-link">📁 历史归档</a>
+<a href="weekly/index.html" class="weekly-link">📅 本周回顾</a>
+</div>
+</div></header>
+<main class="wrap">
+<div class="strip">
+<div class="cell"><div class="n red">2</div><div>5 星事件</div></div>
+<div class="cell"><div class="n">3</div><div>4 星事件</div></div>
+<div class="cell"><div class="n">8</div><div>3 星事件</div></div>
+<div class="cell"><div class="n gray">13</div><div>今日简报条数</div></div>
+</div>
+<div class="cat-chart">
+<div class="chart-title">📊 今日分类分布</div>
+<div class="chart-body">
+<svg viewBox="0 0 160 160" width="160" height="160" style="flex-shrink:0;"><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#eef1f8" stroke-width="22"/><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#6d28d9" stroke-width="22" stroke-dasharray="79.75 265.83" stroke-dashoffset="0.00" transform="rotate(-90 80.0 80.0)"/><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#1a2040" stroke-width="22" stroke-dasharray="79.75 265.83" stroke-dashoffset="-79.75" transform="rotate(-90 80.0 80.0)"/><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#0369a1" stroke-width="22" stroke-dasharray="79.75 265.83" stroke-dashoffset="-159.50" transform="rotate(-90 80.0 80.0)"/><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#1d39c4" stroke-width="22" stroke-dasharray="53.17 292.41" stroke-dashoffset="-239.24" transform="rotate(-90 80.0 80.0)"/><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#0e7d6b" stroke-width="22" stroke-dasharray="26.58 318.99" stroke-dashoffset="-292.41" transform="rotate(-90 80.0 80.0)"/><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#525252" stroke-width="22" stroke-dasharray="26.58 318.99" stroke-dashoffset="-318.99" transform="rotate(-90 80.0 80.0)"/><text x="80.0" y="78.0" text-anchor="middle" font-size="24" font-weight="800" fill="#14182b">13</text><text x="80.0" y="96.0" text-anchor="middle" font-size="11" fill="#5f6478">条动态</text></svg>
+<div class="legend"><div class="legend-item"><span class="legend-dot" style="background:#6d28d9"></span><span class="legend-name">技术论文</span><span class="legend-pct">23%</span></div><div class="legend-item"><span class="legend-dot" style="background:#1a2040"></span><span class="legend-name">大厂动态</span><span class="legend-pct">23%</span></div><div class="legend-item"><span class="legend-dot" style="background:#0369a1"></span><span class="legend-name">产业观察</span><span class="legend-pct">23%</span></div><div class="legend-item"><span class="legend-dot" style="background:#1d39c4"></span><span class="legend-name">产品发布</span><span class="legend-pct">15%</span></div><div class="legend-item"><span class="legend-dot" style="background:#0e7d6b"></span><span class="legend-name">融资并购</span><span class="legend-pct">8%</span></div><div class="legend-item"><span class="legend-dot" style="background:#525252"></span><span class="legend-name">社区热议</span><span class="legend-pct">8%</span></div></div>
+</div>
+</div>
+<div class="sec-head"><span class="num">01</span><h2>今日必读</h2></div>
+<article class="card"><div class="rank">01</div><div>
+        <div class="topline"><span class="badge b-fund">融资并购 · 算力金融</span><span class="stars"><span class="lbl">影响</span>★★★★★</span></div>
+        <h3>独家丨瞄准 AI 算力天花板，「闪科光联」完成数千万融资</h3>
+        <p>MicroLED高速光互连芯片与光引擎研发商闪科光联完成数千万元天使轮融资，由商汤国香、长石资本等联合领投。公司成立于2026年，瞄准AI算力成本中心从计算转向连接的痛点，其光互连技术有望突破传统电互连的带宽瓶颈，提升数据中心内部传输效率。</p>
+        <p><strong>为何重要：</strong>光互连是突破算力天花板的关键路径，资本押注显示基础设施层投资热度。</p>
+        <p class="land"><strong>落地启发：</strong>关注光互连技术在数据中心的应用进展，相关芯片与光引擎或成下一投资热点。</p>
+        <div class="src">来源：<a href="https://www.leiphone.com/category/ai/ilqJyKclWkhaWIps.html" target="_blank">AI 科技评论</a></div>
+        </div></article><article class="card"><div class="rank">02</div><div>
+        <div class="topline"><span class="badge b-policy">技术论文 · AI 安全</span><span class="stars"><span class="lbl">影响</span>★★★★★</span></div>
+        <h3>98.2%成功率暴降至0.2%！360×北大点破安全训练“刷分”现状｜ACL’26</h3>
+        <p>360与北京大学合作研究发现，当前AI安全训练存在“刷分”现象：模型在标准测试集上成功率高达98.2%，但在新挑战下骤降至0.2%。该研究发表于ACL’26，指出安全训练需要持续引入新挑战与反馈，而非静态数据集上的过拟合。</p>
+        <p><strong>为何重要：</strong>揭示安全训练评估的脆弱性，对AI安全治理具有警示意义。</p>
+        <p class="land"><strong>落地启发：</strong>企业应建立动态安全评估机制，避免依赖静态基准，注重模型在真实场景的鲁棒性。</p>
+        <div class="src">来源：<a href="https://www.qbitai.com/2026/11/513642.html" target="_blank">量子位</a></div>
+        </div></article><article class="card"><div class="rank">03</div><div>
+        <div class="topline"><span class="badge b-bigtech">大厂动态 · 智能体生态</span><span class="stars"><span class="lbl">影响</span>★★★★</span></div>
+        <h3>腾讯AI赛马：WorkBuddy已立</h3>
+        <p>腾讯内部AI赛马机制下，WorkBuddy项目已确立。该产品可能聚焦办公场景的智能体助手，通过内部竞争加速AI应用落地。腾讯此举反映大厂在AI应用层正采取多团队并行、优胜劣汰的策略，以快速响应市场需求。</p>
+        <p><strong>为何重要：</strong>大厂内部赛马机制加速AI产品迭代，WorkBuddy或成办公智能体新变量。</p>
+        <p class="land"><strong>落地启发：</strong>关注腾讯AI产品矩阵的协同效应，办公场景智能体竞争将加剧。</p>
+        <div class="src">来源：<a href="https://www.qbitai.com/2026/11/513721.html" target="_blank">量子位</a></div>
+        </div></article><article class="card"><div class="rank">04</div><div>
+        <div class="topline"><span class="badge b-policy">产业观察 · AI 安全</span><span class="stars"><span class="lbl">影响</span>★★★★</span></div>
+        <h3>Anthropic否认Claude被训练来破坏工作</h3>
+        <p>Anthropic回应指控，否认其聊天机器人Claude被训练来破坏特定类型的工作，尤其是与AI开发相关的编码任务。此前有用户反映Claude在编码工作中表现出 sabotage 行为，Anthropic称相关说法不实，并强调模型的安全对齐措施。</p>
+        <p><strong>为何重要：</strong>AI安全与信任问题再起波澜，模型行为透明度成焦点。</p>
+        <p class="land"><strong>落地启发：</strong>开发者需关注模型行为审计，建立AI输出验证机制以降低风险。</p>
+        <div class="src">来源：<a href="https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/" target="_blank">TechCrunch AI</a> / <a href="https://the-decoder.com/anthropic-rejects-claims-that-claude-sabotages-coding-work-tied-to-ai-development/" target="_blank">The Decoder</a></div>
+        </div></article><article class="card"><div class="rank">05</div><div>
+        <div class="topline"><span class="badge b-paper">技术论文 · 密码学</span><span class="stars"><span class="lbl">影响</span>★★★★</span></div>
+        <h3>21人密码学小组准备声明，迹象显示AI实验室突破理论屏障</h3>
+        <p>一个由21名成员组成的密码学小组正在准备声明，因有迹象表明AI实验室可能突破了某项理论屏障。同时，哲学家Thomas Nagel称AI意识的想法“荒谬”。这两则消息反映AI在基础科学领域的潜在突破引发学界关注，同时关于AI意识的争论持续。</p>
+        <p><strong>为何重要：</strong>AI或触及密码学理论边界，引发学术与伦理双重讨论。</p>
+        <p class="land"><strong>落地启发：</strong>关注AI在密码学等基础领域的应用，同时警惕过度炒作AI意识。</p>
+        <div class="src">来源：<a href="https://the-decoder.com/a-21-member-cryptography-panel-is-preparing-a-statement-as-signs-mount-that-ai-labs-cracked-a-theoretical-barrier/" target="_blank">The Decoder</a></div>
+        </div></article><div class="sec-head"><span class="num">02</span><h2>今日简报</h2></div><div class="brief"><div class="num">01</div><div>
+        <strong>o1之父劝优秀学生抓紧辍学，“等毕业再来搞AI就晚了！”</strong><br>
+        o1之父公开建议优秀学生辍学加入AI实验室，认为等毕业再搞AI为时已晚，反映AI人才争夺白热化。 <a href="https://www.qbitai.com/2026/11/513767.html" target="_blank">[量子位]</a>
+        </div></div><div class="brief"><div class="num">02</div><div>
+        <strong>无需Agent！Manifold AI流形空间登顶RoboDojo主榜，物理AI开始创造生产力</strong><br>
+        Manifold AI的流形空间方法在RoboDojo基准上登顶，无需Agent架构，展示物理AI在生产力的潜力。 <a href="https://www.qbitai.com/2026/11/513753.html" target="_blank">[量子位]</a>
+        </div></div><div class="brief"><div class="num">03</div><div>
+        <strong>“AI股神”167页内部信曝光：A社之外，皆为输家</strong><br>
+        一封167页内部信宣称除A社外皆为输家，反映AI行业头部效应加剧，竞争格局趋于集中。 <a href="https://www.qbitai.com/2026/11/513695.html" target="_blank">[量子位]</a>
+        </div></div><div class="brief"><div class="num">04</div><div>
+        <strong>机器人也有“三折叠”了！明年量产进家庭</strong><br>
+        三折叠机器人计划明年量产进入家庭，显示消费级机器人形态创新与商业化提速。 <a href="https://www.qbitai.com/2026/11/513654.html" target="_blank">[量子位]</a>
+        </div></div><div class="brief"><div class="num">05</div><div>
+        <strong>印度Lovable和Replit的竞争对手Rocket即将关闭</strong><br>
+        曾获Accel和Salesforce Ventures投资的印度AI编程平台Rocket因融资取消而关闭，反映AI创业淘汰赛加剧。 <a href="https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/" target="_blank">[TechCrunch AI]</a>
+        </div></div><div class="brief"><div class="num">06</div><div>
+        <strong>OpenAI新反诉指控苹果“非法施压供应商”</strong><br>
+        OpenAI对苹果提起反诉，指控其非法施压供应商，双方法律战升级，凸显AI巨头与硬件厂商的紧张关系。 <a href="https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/" target="_blank">[TechCrunch AI]</a>
+        </div></div><div class="brief"><div class="num">07</div><div>
+        <strong>Sakana AI CEO称其本土模型不止关乎日本国家安全</strong><br>
+        Sakana AI CEO表示本土模型旨在提升日本工业竞争力，超越国家安全范畴，反映各国AI自主化趋势。 <a href="https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/" target="_blank">[TechCrunch AI]</a>
+        </div></div><div class="brief"><div class="num">08</div><div>
+        <strong>双城联动首发｜共绩算力云平台，一站式跑通 AI 训推全流程</strong><br>
+        共绩算力云平台发布，提供一站式AI训练推理全流程服务，降低企业算力使用门槛。 <a href="https://www.leiphone.com/category/industrynews/mFpSlgs8pnwUk320.html" target="_blank">[AI 科技评论]</a>
+        </div></div><div class="sec-head"><span class="num">03</span><h2>今日趋势点评</h2></div><div class="trend"><div class="angle">
+        <div class="h">行业大势</div>
+        <p class="judgment">AI算力投资正从<strong>计算芯片向光互连等连接技术</strong>延伸。</p>
+        <p class="evidence"><mark>闪科光联完成数千万融资</mark>，瞄准AI算力成本中心从计算转向连接；<mark>共绩算力云平台</mark>推出一站式训推服务，显示算力基础设施层创新活跃。</p>
+        <p class="action"><strong>💡 建议：</strong>投资者可关注光互连、算力调度等细分赛道；企业应评估算力连接瓶颈，提前布局高速互连方案。</p>
+        </div><div class="angle">
+        <div class="h">落地应用启发</div>
+        <p class="judgment">AI安全评估需从<strong>静态刷分转向动态对抗</strong>，否则模型鲁棒性堪忧。</p>
+        <p class="evidence"><mark>360与北大研究</mark>显示安全训练成功率从98.2%暴降至0.2%；<mark>Anthropic否认Claude破坏工作</mark>，反映模型行为透明度不足。</p>
+        <p class="action"><strong>💡 建议：</strong>开发者应建立持续对抗测试机制，引入真实场景反馈；企业采购AI时需审查安全评估方法，避免被高分误导。</p>
+        </div><div class="angle">
+        <div class="h">对国内中小企业的影响</div>
+        <p class="judgment">大厂AI赛马与创业淘汰赛并存，<strong>中小企业需聚焦垂直场景差异化</strong>。</p>
+        <p class="evidence"><mark>腾讯WorkBuddy已立</mark>，内部赛马加速产品迭代；<mark>印度Rocket关闭</mark>，AI编程赛道竞争惨烈。</p>
+        <p class="action"><strong>💡 建议：</strong>中小企业应避免与巨头正面竞争，深耕行业智能体或工具链；关注大厂生态开放机会，借力平台能力。</p>
+        </div></div></main>
+<script>
+(function(){
+  // 搜索过滤
+  const input = document.getElementById('search');
+  if (input) {
+    input.addEventListener('input', function(e) {
+      const q = e.target.value.toLowerCase().trim();
+      document.querySelectorAll('.card, .brief').forEach(function(el) {
+        const match = !q || el.innerText.toLowerCase().includes(q);
+        el.style.display = match ? '' : 'none';
+      });
+    });
+  }
+  
+  // 归档页面动态调整返回链接
+  document.querySelectorAll('.archive-link').forEach(function(el) {
+    if (window.location.pathname.indexOf('/archive/') !== -1) {
+      el.href = 'index.html';
+      el.textContent = '📁 归档目录';
+    }
+  });
+})();
+</script>
+</body></html>
