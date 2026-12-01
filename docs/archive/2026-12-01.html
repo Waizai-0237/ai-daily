@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 行业每日简报 · 2026-12-01</title>
+<style>
+:root{--bg:#f5f6f8;--bg2:#ffffff;--ink:#14182b;--muted:#5f6478;--rule:#e4e7ee;--accent:#1d39c4;--accent2:#cf1322;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px;}
+header.masthead{background:linear-gradient(180deg,#101426 0%,#1a2040 100%);color:#fff;padding:40px 0;position:relative;}
+header.masthead::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));}
+.masthead h1{font-size:2rem;margin:0 0 10px;font-weight:800;}
+.masthead .meta{font-size:0.95rem;color:#c7cde6;display:flex;gap:12px;flex-wrap:wrap;}
+.masthead .lede{margin-top:15px;font-size:0.98rem;color:#d7dcf0;border-left:3px solid var(--accent2);padding-left:14px;}
+.version{font-family:ui-monospace,SFMono-Regular,monospace;font-size:0.78rem;color:#8a92b2;background:rgba(255,255,255,0.06);padding:1px 8px;border-radius:4px;letter-spacing:0.05em;}
+.toolbar{display:flex;gap:12px;margin-top:16px;align-items:center;}
+.toolbar input{flex:1;padding:10px 16px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.08);color:#fff;font-size:0.9rem;outline:none;transition:border-color .2s;}
+.toolbar input::placeholder{color:#8a92b2;}
+.toolbar input:focus{border-color:var(--accent);}
+.archive-link{color:#9aa3c7;text-decoration:none;font-size:0.85rem;white-space:nowrap;padding:10px 14px;border:1px solid rgba(255,255,255,0.15);border-radius:8px;transition:all .2s;}
+.archive-link:hover{color:#fff;border-color:var(--accent);}
+.weekly-link{color:#9aa3c7;text-decoration:none;font-size:0.85rem;white-space:nowrap;padding:10px 14px;border:1px solid rgba(255,255,255,0.15);border-radius:8px;transition:all .2s;}
+.weekly-link:hover{color:#fff;border-color:var(--accent);}
+main{padding:30px 0;}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.strip .cell{background:var(--bg2);border:1px solid var(--rule);border-radius:10px;padding:18px;text-align:center;}
+.strip .cell .n{font-size:1.8rem;font-weight:800;color:var(--accent);}
+.strip .cell .n.red{color:var(--accent2);}
+.strip .cell .n.gray{color:var(--muted);}
+.cat-chart{background:var(--bg2);border:1px solid var(--rule);border-radius:10px;padding:20px 22px;margin-bottom:24px;}
+.chart-title{font-size:0.85rem;color:var(--muted);font-weight:700;margin-bottom:16px;letter-spacing:0.05em;}
+.chart-body{display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
+.legend{flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 20px;min-width:220px;}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:0.85rem;}
+.legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0;}
+.legend-name{color:var(--ink);flex:1;}
+.legend-pct{color:var(--muted);font-family:ui-monospace,monospace;font-weight:600;}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin:34px 0 18px;}
+.sec-head .num{font-size:0.8rem;font-weight:700;color:#fff;background:var(--accent);padding:3px 10px;border-radius:3px;}
+.sec-head h2{font-size:1.4rem;margin:0;font-weight:800;}
+.card{background:var(--bg2);border:1px solid var(--rule);border-radius:10px;padding:20px;margin-bottom:16px;display:grid;grid-template-columns:46px 1fr;gap:18px;}
+.rank{font-size:1.6rem;font-weight:800;color:var(--rule);text-align:center;}
+.card h3{font-size:1.15rem;margin:0 0 8px;}
+.card .land{margin:10px 0;font-size:0.9rem;color:var(--accent);background:#f0f3ff;border-left:3px solid var(--accent);padding:8px 12px;}
+.card .src{font-size:0.8rem;color:var(--muted);border-top:1px dashed var(--rule);padding-top:8px;margin-top:10px;}
+.badge{font-size:0.72rem;font-weight:700;padding:2px 10px;border-radius:20px;letter-spacing:0.02em;color:#fff;white-space:nowrap;}
+.b-fund{background:#0e7d6b;}
+.b-product{background:#1d39c4;}
+.b-paper{background:#6d28d9;}
+.b-open{background:#c2410c;}
+.b-policy{background:#b42318;}
+.b-bigtech{background:#1a2040;}
+.b-industry{background:#0369a1;}
+.b-community{background:#525252;}
+.b-cn{background:#a21caf;}
+.stars{color:#f5a623 !important;font-size:1.1rem;font-weight:bold;letter-spacing:2px;margin-left:auto;white-space:nowrap;}
+.stars .lbl{color:var(--muted);font-size:0.72rem;margin-right:4px;font-weight:normal;letter-spacing:normal;}
+.topline{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px;}
+.brief{background:var(--bg2);border:1px solid var(--rule);border-radius:10px;padding:14px;margin-bottom:10px;display:flex;gap:12px;}
+.brief .num{font-weight:800;color:var(--accent);width:26px;}
+.trend{background:linear-gradient(135deg,#1a2040 0%,#222a52 100%);color:#eef0fa;border-radius:12px;padding:26px;margin-top:20px;}
+.trend h3{color:#fff;margin:0 0 14px;}
+.trend .angle{margin-bottom:16px;}
+.trend .angle .h{font-size:0.8rem;color:#8ea0e8;font-weight:700;margin-bottom:6px;}
+.trend .angle .judgment{color:#fff;font-size:1.05rem;font-weight:600;margin:8px 0;}
+.trend .angle .evidence{color:#d7dcf0;font-size:0.95rem;margin:6px 0;}
+.trend .angle .action{color:#a7f3d0;font-size:0.9rem;margin:6px 0;padding:8px 12px;background:rgba(16,185,129,0.08);border-radius:6px;}
+@media(max-width:640px){.strip{grid-template-columns:repeat(2,1fr);}.card{grid-template-columns:1fr;}.rank{text-align:left;}}
+</style></head><body>
+<header class="masthead"><div class="wrap">
+<h1>AI 行业每日简报 · 2026-12-01</h1>
+<div class="meta"><span>2026年12月01日</span><span>·</span><span>星期二</span><span>·</span><span class="version">V1.8</span></div>
+<p class="lede">今日AI行业呈现“安全向左，应用向右”的鲜明分化：Anthropic与OpenAI相继呼吁为前沿模型发展设置安全护栏，甚至不惜延迟发布并转移人力至安全团队；而产业侧，亚马逊大举进军AI办公、百度开源轻量SVG模型、B站以亿级流量扶持开发者，显示应用落地正在加速。**重点分析**：这一分化背后是监管压力与商业竞争的双重驱动——头部实验室试图通过主动“自我约束”来塑造规则话语权，而云厂商与平台则抢在规则落地前圈占场景与生态。未来1-3个月，我们可能看到更多“安全承诺”与“产品发布”并行的策略性动作，同时围绕芯片出口管制与数据合规的博弈将加剧。整体判断：行业正从单纯的能力竞赛转向“能力+合规+生态”的多维竞争，企业需在创新与风险间寻找新平衡。</p>
+<div class="toolbar">
+<input id="search" type="text" placeholder="🔍 搜索标题、摘要或来源..." />
+<a href="archive/index.html" class="archive-link">📁 历史归档</a>
+<a href="weekly/index.html" class="weekly-link">📅 本周回顾</a>
+</div>
+</div></header>
+<main class="wrap">
+<div class="strip">
+<div class="cell"><div class="n red">2</div><div>5 星事件</div></div>
+<div class="cell"><div class="n">3</div><div>4 星事件</div></div>
+<div class="cell"><div class="n">8</div><div>3 星事件</div></div>
+<div class="cell"><div class="n gray">13</div><div>今日简报条数</div></div>
+</div>
+<div class="cat-chart">
+<div class="chart-title">📊 今日分类分布</div>
+<div class="chart-body">
+<svg viewBox="0 0 160 160" width="160" height="160" style="flex-shrink:0;"><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#eef1f8" stroke-width="22"/><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#b42318" stroke-width="22" stroke-dasharray="79.75 265.83" stroke-dashoffset="0.00" transform="rotate(-90 80.0 80.0)"/><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#6d28d9" stroke-width="22" stroke-dasharray="79.75 265.83" stroke-dashoffset="-79.75" transform="rotate(-90 80.0 80.0)"/><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#1d39c4" stroke-width="22" stroke-dasharray="53.17 292.41" stroke-dashoffset="-159.50" transform="rotate(-90 80.0 80.0)"/><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#1a2040" stroke-width="22" stroke-dasharray="53.17 292.41" stroke-dashoffset="-212.66" transform="rotate(-90 80.0 80.0)"/><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#c2410c" stroke-width="22" stroke-dasharray="26.58 318.99" stroke-dashoffset="-265.83" transform="rotate(-90 80.0 80.0)"/><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#525252" stroke-width="22" stroke-dasharray="26.58 318.99" stroke-dashoffset="-292.41" transform="rotate(-90 80.0 80.0)"/><text x="80.0" y="78.0" text-anchor="middle" font-size="24" font-weight="800" fill="#14182b">13</text><text x="80.0" y="96.0" text-anchor="middle" font-size="11" fill="#5f6478">条动态</text></svg>
+<div class="legend"><div class="legend-item"><span class="legend-dot" style="background:#b42318"></span><span class="legend-name">政策标准</span><span class="legend-pct">23%</span></div><div class="legend-item"><span class="legend-dot" style="background:#6d28d9"></span><span class="legend-name">技术论文</span><span class="legend-pct">23%</span></div><div class="legend-item"><span class="legend-dot" style="background:#1d39c4"></span><span class="legend-name">产品发布</span><span class="legend-pct">15%</span></div><div class="legend-item"><span class="legend-dot" style="background:#1a2040"></span><span class="legend-name">大厂动态</span><span class="legend-pct">15%</span></div><div class="legend-item"><span class="legend-dot" style="background:#c2410c"></span><span class="legend-name">开源动态</span><span class="legend-pct">8%</span></div><div class="legend-item"><span class="legend-dot" style="background:#525252"></span><span class="legend-name">社区热议</span><span class="legend-pct">8%</span></div></div>
+</div>
+</div>
+<div class="sec-head"><span class="num">01</span><h2>今日必读</h2></div>
+<article class="card"><div class="rank">01</div><div>
+        <div class="topline"><span class="badge b-policy">政策标准 · AI安全</span><span class="stars"><span class="lbl">影响</span>★★★★★</span></div>
+        <h3>Anthropic推迟下一代模型发布，CEO呼吁立法放缓前沿AI</h3>
+        <p>Anthropic宣布推迟下一代模型预训练六周，并将超100名员工转至安全团队，同时CEO Dario Amodei公开呼吁立法为前沿AI发展设置节奏。OpenAI的Sam Altman与Greg Brockman随后呼应，但未提出政府角色或执行细节。</p>
+        <p><strong>为何重要：</strong>头部实验室主动放缓，或重塑行业竞争节奏与监管框架。</p>
+        <p class="land"><strong>落地启发：</strong>关注安全合规团队建设，提前布局模型风险评估能力。</p>
+        <div class="src">来源：<a href="https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/" target="_blank">TechCrunch AI</a> / <a href="https://www.theverge.com/ai-artificial-intelligence/1046511/anthropic-ceo-dario-amodei-ai-slowdown" target="_blank">The Verge AI</a> / <a href="https://the-decoder.com/anthropic-pauses-frontier-model-releases-and-shifts-over-100-staff-to-safety-as-amodei-pushes-for-ai-legislation/" target="_blank">The Decoder</a></div>
+        </div></article><article class="card"><div class="rank">02</div><div>
+        <div class="topline"><span class="badge b-product">产品发布 · 智能体生态</span><span class="stars"><span class="lbl">影响</span>★★★★★</span></div>
+        <h3>亚马逊再战生产力软件，推出AI智能体办公工具</h3>
+        <p>亚马逊计划12月推出AI办公工具，智能体可编辑文档、表格和演示文稿并添加评论，押注AI将接管大部分文档工作。这是亚马逊在生产力软件领域的又一次尝试，直接挑战微软和谷歌。</p>
+        <p><strong>为何重要：</strong>巨头加码AI办公，智能体成生产力工具新入口。</p>
+        <p class="land"><strong>落地启发：</strong>企业应评估AI智能体在文档自动化中的集成潜力。</p>
+        <div class="src">来源：<a href="https://arstechnica.com/information-technology/2026/11/amazon-takes-another-shot-at-productivity-software-this-time-with-ai-agents/" target="_blank">Ars Technica AI</a></div>
+        </div></article><article class="card"><div class="rank">03</div><div>
+        <div class="topline"><span class="badge b-open">开源动态 · 模型发布</span><span class="stars"><span class="lbl">影响</span>★★★★</span></div>
+        <h3>百度开源文心Unlimited SVG，0.5B模型本地一键运行</h3>
+        <p>百度发布并开源文心Unlimited SVG，模型仅约0.5B激活参数，能像人类画师一样一笔一画生成高度可编辑的SVG矢量图，实时输出超10,000个Token，让小模型具备强视觉感知能力，探索语言模型迈向物理AI的第一步。</p>
+        <p><strong>为何重要：</strong>轻量开源模型降低SVG生成门槛，推动视觉创作普及。</p>
+        <p class="land"><strong>落地启发：</strong>开发者可本地部署，用于设计工具或教育场景。</p>
+        <div class="src">来源：<a href="https://www.leiphone.com/category/industrynews/gu8oO7GkK7kxTTHG.html" target="_blank">AI 科技评论</a></div>
+        </div></article><article class="card"><div class="rank">04</div><div>
+        <div class="topline"><span class="badge b-policy">政策标准 · 芯片竞争</span><span class="stars"><span class="lbl">影响</span>★★★★</span></div>
+        <h3>英伟达加强芯片管控，新增人员与追踪要求</h3>
+        <p>英伟达宣布通过新招聘和追踪要求强化芯片出口管制合规，防止受禁国家获取其最先进AI芯片。公司表示期待与国会和政府合作打击走私和转移。此前CEO黄仁勋已表态将加强合规。</p>
+        <p><strong>为何重要：</strong>芯片管制升级，影响全球AI算力供应链格局。</p>
+        <p class="land"><strong>落地启发：</strong>企业需审查供应链合规风险，探索替代算力方案。</p>
+        <div class="src">来源：<a href="https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/" target="_blank">TechCrunch AI</a></div>
+        </div></article><article class="card"><div class="rank">05</div><div>
+        <div class="topline"><span class="badge b-policy">技术论文 · AI安全</span><span class="stars"><span class="lbl">影响</span>★★★★</span></div>
+        <h3>密码学大地震！Claude内部模型连发4篇论文，385个定理全部通过Lean验证</h3>
+        <p>Anthropic利用内部Claude模型生成4篇密码学论文，聚焦后量子密码，385个定理全部通过Lean形式化验证。尽管引发对现有加密的恐慌，但实际影响的是未来后量子密码系统，而非当前广泛使用的加密标准。</p>
+        <p><strong>为何重要：</strong>AI自主科研能力突破，但需理性看待安全威胁。</p>
+        <p class="land"><strong>落地启发：</strong>关注后量子密码迁移，评估AI在研发中的验证作用。</p>
+        <div class="src">来源：<a href="https://www.qbitai.com/2026/12/514115.html" target="_blank">量子位</a></div>
+        </div></article><div class="sec-head"><span class="num">02</span><h2>今日简报</h2></div><div class="brief"><div class="num">01</div><div>
+        <strong>B站推出AI开源先锋计划，亿级流量扶持开发者</strong><br>
+        哔哩哔哩宣布AI开源先锋计划，以亿级流量扶持AI开发者，吸引GitHub万星开发者批量入驻。 <a href="https://www.qbitai.com/2026/12/514127.html" target="_blank">[量子位]</a>
+        </div></div><div class="brief"><div class="num">02</div><div>
+        <strong>亿脑万象工业大模型在联合国全球首发，推动物理AI进车间</strong><br>
+        亿脑万象工业大模型在联合国首发，让大模型理解材料、结构与工艺，开启制造业新幕。 <a href="https://www.qbitai.com/2026/12/514071.html" target="_blank">[量子位]</a>
+        </div></div><div class="brief"><div class="num">03</div><div>
+        <strong>AI驱动化学发现指向“外星科学”</strong><br>
+        Google与Molecule.one利用AI发现具有商业价值的化学反应，展示自动化实验室潜力。 <a href="https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/" target="_blank">[TechCrunch AI]</a>
+        </div></div><div class="brief"><div class="num">04</div><div>
+        <strong>谷歌在争议AI训练政策上让步</strong><br>
+        在消费者倡导者和律所调查批评后，谷歌撤回争议性AI训练政策。 <a href="https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/" target="_blank">[TechCrunch AI]</a>
+        </div></div><div class="brief"><div class="num">05</div><div>
+        <strong>苹果与多家新闻出版商达成授权协议，提升Siri AI回答能力</strong><br>
+        苹果宣布与新闻出版商商业合作，扩展Siri AI提供准确回答的能力。 <a href="https://www.theverge.com/tech/1046453/apple-siri-ai-associated-press-cnn-bbc" target="_blank">[The Verge AI]</a>
+        </div></div><div class="brief"><div class="num">06</div><div>
+        <strong>苏黎世：物理AI的前沿实验室</strong><br>
+        苏黎世初创Enact Intelligence获3000万美元种子前轮，Yann LeCun等参投，押注物理AI。 <a href="https://www.technologyreview.com/2026/11/30/1148915/greater-zurich-a-frontier-lab-for-physical-ai/" target="_blank">[MIT Tech Review AI]</a>
+        </div></div><div class="brief"><div class="num">07</div><div>
+        <strong>SpaceXSI将Cursor并入Grok Build，退役60亿美元收购品牌</strong><br>
+        SpaceXSI将Cursor品牌并入Grok Build，此前8月以600亿美元收购。 <a href="https://the-decoder.com/spacexsi-absorbs-cursor-into-grok-build-retiring-the-brand-it-bought-for-60-billion-in-august/" target="_blank">[The Decoder]</a>
+        </div></div><div class="brief"><div class="num">08</div><div>
+        <strong>首个端到端加密AI聊天机器人问世，但速度极慢</strong><br>
+        Bel-0成为首个提供全同态加密的大语言模型，速度极慢但为完全私有AI工具开辟新路径。 <a href="https://www.wired.com/story/bel-zero-end-to-end-encrypted-llm-research-preview/" target="_blank">[Wired AI]</a>
+        </div></div><div class="sec-head"><span class="num">03</span><h2>今日趋势点评</h2></div><div class="trend"><div class="angle">
+        <div class="h">行业大势</div>
+        <p class="judgment">AI巨头正将<strong>安全与合规</strong>纳入核心战略，以主动约束换取规则话语权。</p>
+        <p class="evidence">Anthropic推迟模型发布并转移百人至安全团队，CEO呼吁立法；OpenAI呼应但缺乏细节；谷歌撤回争议训练政策。这些动作显示头部实验室在监管压力下正调整节奏。</p>
+        <p class="action"><strong>💡 建议：</strong>企业应建立AI伦理与合规团队，参与标准制定，以降低政策风险。</p>
+        </div><div class="angle">
+        <div class="h">落地应用启发</div>
+        <p class="judgment">AI智能体正从实验走向<strong>生产力工具</strong>，办公场景成竞争焦点。</p>
+        <p class="evidence">亚马逊12月推出AI办公工具，智能体可编辑文档表格；百度开源0.5B SVG模型降低创作门槛；B站以流量扶持开发者生态。</p>
+        <p class="action"><strong>💡 建议：</strong>开发者可聚焦垂直场景智能体开发，企业应试点AI文档自动化。</p>
+        </div><div class="angle">
+        <div class="h">对国内中小企业的影响</div>
+        <p class="judgment">开源轻量模型与平台扶持降低AI应用门槛，中小企业迎来<strong>低成本创新窗口</strong>。</p>
+        <p class="evidence">百度文心Unlimited SVG仅0.5B参数可本地运行；B站亿级流量扶持AI开发者；后摩智能存算一体芯片入选ISSCC，推动算力效率提升。</p>
+        <p class="action"><strong>💡 建议：</strong>中小企业可基于开源模型快速构建原型，利用平台流量获取用户。</p>
+        </div></div></main>
+<script>
+(function(){
+  // 搜索过滤
+  const input = document.getElementById('search');
+  if (input) {
+    input.addEventListener('input', function(e) {
+      const q = e.target.value.toLowerCase().trim();
+      document.querySelectorAll('.card, .brief').forEach(function(el) {
+        const match = !q || el.innerText.toLowerCase().includes(q);
+        el.style.display = match ? '' : 'none';
+      });
+    });
+  }
+  
+  // 归档页面动态调整返回链接
+  document.querySelectorAll('.archive-link').forEach(function(el) {
+    if (window.location.pathname.indexOf('/archive/') !== -1) {
+      el.href = 'index.html';
+      el.textContent = '📁 归档目录';
+    }
+  });
+})();
+</script>
+</body></html>
