@@ -1,0 +1,214 @@
+{
+  "headline": "今日 AI 行业呈现“基础设施竞赛与治理焦虑并行”的态势。最重磅的 5 星事件是英伟达与 SpaceX 联合设计太空 AI 服务器（Kyber Galaxy，可连接 72 颗 Rubin GPU 和 36 颗 Vera CPU），以及英伟达联合 AI 实验室与安全公司打造下一代开源模型，同时亚马逊发布开源权重模型 Ergo 对标中国顶尖模型。这些事件共同指向一个核心驱动因素：算力需求正从地面数据中心向太空和边缘端扩散，而开源模型成为地缘技术竞争的新抓手。资本层面，SpaceX 计划每年向太空发射价值 190 亿美元的芯片，显示算力基建投资正突破物理边界；技术层面，开源模型竞争加剧，但亚马逊对转售商设置 2000 万美元限制，反映商业化与开源的张力；监管层面，Character.AI 破产后拟以 1000 万美元出售用户数据，遭 42 州总检察长反对，凸显 AI 数据治理的紧迫性。未来 1-3 个月，太空算力概念将催化更多跨界合作，开源模型竞争将聚焦 Agent 与编码能力，而数据隐私诉讼可能加速行业合规标准出台。整体判断：AI 行业正从模型军备竞赛转向“算力-数据-治理”三位一体的系统化竞争，基础设施与规则制定者将掌握下一阶段主动权。",
+  "must_read": [
+    {
+      "cluster_id": 17,
+      "title": "英伟达揭晓为 SpaceX 卫星设计的 AI 服务器，明年发射",
+      "category": "大厂动态 · 算力基建",
+      "importance": 5,
+      "summary": "英伟达与 SpaceX 联合设计 Kyber Galaxy AI 服务器，可在太空连接 72 颗 Rubin GPU 和 36 颗 Vera CPU，算力密度与地面服务器相当，计划明年随卫星发射。",
+      "why": "算力基建突破物理边界，太空数据中心从概念走向落地。",
+      "actionable_insight": "关注太空算力对地面数据中心格局的潜在冲击，提前布局相关供应链。",
+      "sources": [
+        {
+          "name": "The Verge AI",
+          "url": "https://www.theverge.com/tech/1047999/spacex-nvidia-gpus-ai-data-centers-space"
+        }
+      ]
+    },
+    {
+      "cluster_id": 4,
+      "title": "黄仁勋缺席 GTC，英伟达照样放开源大招：旗舰开源模型更新，主攻 Coding 和 Agent",
+      "category": "开源动态 · 模型发布",
+      "importance": 5,
+      "summary": "英伟达更新旗舰开源模型，重点提升编码与 Agent 能力，并宣布明年将 72 颗 Rubin 芯片送入太空，显示其开源与太空算力双线并进。",
+      "why": "开源模型竞争加剧，英伟达以编码和 Agent 为切口巩固生态。",
+      "actionable_insight": "开发者可基于英伟达开源模型构建 Agent 应用，降低对闭源 API 的依赖。",
+      "sources": [
+        {
+          "name": "量子位",
+          "url": "https://www.qbitai.com/2026/12/514331.html"
+        }
+      ]
+    },
+    {
+      "cluster_id": 13,
+      "title": "曾估值超 10 亿美元的 Character.AI 破产后拟以 1000 万美元出售用户数据给匿名竞标者",
+      "category": "政策标准 · 数据合规",
+      "importance": 5,
+      "summary": "破产的 Character.AI 计划以 1000 万美元出售用户数据，42 州总检察长试图阻止，认为买家无需遵守原有隐私政策，引发 AI 数据治理争议。",
+      "why": "AI 公司破产后的数据处置缺乏明确法规，用户隐私面临风险。",
+      "actionable_insight": "企业需在隐私政策中明确破产场景下的数据处置条款，防范合规风险。",
+      "sources": [
+        {
+          "name": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/"
+        },
+        {
+          "name": "Wired AI",
+          "url": "https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date/"
+        }
+      ]
+    },
+    {
+      "cluster_id": 32,
+      "title": "Mistral 发布首个开源多模态嵌入模型，性能媲美六倍规模系统",
+      "category": "开源动态 · 模型发布",
+      "importance": 4,
+      "summary": "Mistral 推出首个开源多模态嵌入模型，性能可匹敌参数量为其六倍的系统，同时亚马逊开源模型 Ergo 对标中国顶尖 AI 但限制转售商。",
+      "why": "开源嵌入模型降低多模态应用门槛，加剧开源生态竞争。",
+      "actionable_insight": "多模态检索与 RAG 应用可评估该模型，以降低成本并提升灵活性。",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/mistral-releases-its-first-open-multimodal-embedding-model-and-it-rivals-systems-six-times-its-size/"
+        }
+      ]
+    },
+    {
+      "cluster_id": 9,
+      "title": "DoorDash 将 LLM 搜索成本降低 98% 且不损失准确性；谷歌允许用户在不关闭搜索历史的情况下退出 AI 训练",
+      "category": "产业观察 · 成本优化",
+      "importance": 4,
+      "summary": "DoorDash 通过优化将 LLM 搜索成本降低 98% 且保持准确性；谷歌推出新设置，允许用户在不关闭搜索历史的情况下阻止 AI 模型训练其数据。",
+      "why": "LLM 成本优化与用户隐私控制成为企业落地 AI 的关键考量。",
+      "actionable_insight": "企业可借鉴 DoorDash 的优化策略，同时关注谷歌隐私设置对数据获取的影响。",
+      "sources": [
+        {
+          "name": "Hacker News AI",
+          "url": "https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/"
+        },
+        {
+          "name": "The Verge AI",
+          "url": "https://www.theverge.com/tech/1048416/google-ai-training-settings-search-history"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/google-reportedly-plans-to-turn-search-into-a-personal-ai-agent-that-emails-shops-and-calls-businesses/"
+        }
+      ]
+    }
+  ],
+  "briefs": [
+    {
+      "cluster_id": 0,
+      "title": "OpenAI 与 AWS 扩大合作，在 re:Invent 上助力企业强化网络防御",
+      "category": "大厂动态 · 云合作",
+      "summary": "OpenAI 与 AWS 扩大合作伙伴关系，帮助企业加强网络防御并将 AI 投入生产。",
+      "sources": [
+        {
+          "name": "OpenAI Blog",
+          "url": "https://openai.com/index/openai-aws-reinvent-2026"
+        }
+      ]
+    },
+    {
+      "cluster_id": 10,
+      "title": "黄仁勋丑闻时间线：与涉嫌中国间谍的 Alice Huang 有染，向国会作证称“犯了严重错误”",
+      "category": "大厂动态 · 高管风波",
+      "summary": "英伟达 CEO 黄仁勋因与涉嫌中国间谍的女性有染而辞职又复职，向国会作证承认错误。",
+      "sources": [
+        {
+          "name": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/01/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/"
+        },
+        {
+          "name": "The Verge AI",
+          "url": "https://www.theverge.com/tech/1048093/nvidia-jensen-huang-opening-remarks-congress"
+        }
+      ]
+    },
+    {
+      "cluster_id": 12,
+      "title": "SpaceX 计划每年向太空发射价值 190 亿美元的芯片",
+      "category": "产业观察 · 算力基建",
+      "summary": "SpaceX 与英伟达公布 Starmind 星座芯片配置，计划每年发射价值 190 亿美元的芯片，并购买 13000 个 Bloom 燃料电池供电。",
+      "sources": [
+        {
+          "name": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/"
+        }
+      ]
+    },
+    {
+      "cluster_id": 14,
+      "title": "开源机器人数据突然大量涌现",
+      "category": "开源动态 · 机器人数据",
+      "summary": "Hugging Face 报告显示，分享机器人数据的用户数量大幅增长，开源机器人数据生态正在形成。",
+      "sources": [
+        {
+          "name": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/01/theres-a-lot-of-open-source-robotics-data-all-of-a-sudden/"
+        }
+      ]
+    },
+    {
+      "cluster_id": 21,
+      "title": "Anthropic 的密码学突破其实“还好”",
+      "category": "技术论文 · 密码学",
+      "summary": "Anthropic 发布抗量子密码学新突破，但专家认为其实际影响有限，算法尚不实用。",
+      "sources": [
+        {
+          "name": "MIT Tech Review AI",
+          "url": "https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/"
+        }
+      ]
+    },
+    {
+      "cluster_id": 25,
+      "title": "亚马逊再次尝试生产力软件，这次主打 AI Agent",
+      "category": "产品发布 · 智能体生态",
+      "summary": "亚马逊推出 AI Agent 生产力工具，可编辑文档、表格和演示文稿并添加评论。",
+      "sources": [
+        {
+          "name": "Ars Technica AI",
+          "url": "https://arstechnica.com/information-technology/2026/11/amazon-takes-another-shot-at-productivity-software-this-time-with-ai-agents/"
+        }
+      ]
+    },
+    {
+      "cluster_id": 29,
+      "title": "谷歌推动 AI 进校园引发家长集体诉讼",
+      "category": "政策标准 · AI 教育",
+      "summary": "家长对谷歌将 AI 功能融入搜索工具并推广至学校提起集体诉讼，抗议情绪升温。",
+      "sources": [
+        {
+          "name": "Engadget AI",
+          "url": "https://www.engadget.com/2332956/google-push-for-ai-in-schools-sparks-class-action-suit-from-parents/"
+        }
+      ]
+    },
+    {
+      "cluster_id": 33,
+      "title": "马斯克 Neuralink 扩大脑机接口领先优势",
+      "category": "产业观察 · 脑机接口",
+      "summary": "Neuralink 获 FDA 批准启动美国首个植入式脑机接口关键试验，向商业化迈出关键一步。",
+      "sources": [
+        {
+          "name": "Wired AI",
+          "url": "https://www.wired.com/story/elon-musk-neuralink-widens-lead-in-brain-implant-race/"
+        }
+      ]
+    }
+  ],
+  "trends": [
+    {
+      "heading": "行业大势",
+      "judgment": "算力基建正从地面走向太空，<strong>太空数据中心成为新竞争焦点</strong>。",
+      "evidence": "英伟达与 SpaceX 联合设计 Kyber Galaxy 服务器，可连接 <mark>72 颗 Rubin GPU 和 36 颗 Vera CPU</mark>；SpaceX 计划每年发射价值 <mark>190 亿美元</mark>的芯片，并购买 <mark>13000 个 Bloom 燃料电池</mark>供电。",
+      "action": "投资者应关注太空算力产业链（芯片、能源、发射服务），企业可评估边缘算力与卫星连接的协同机会。"
+    },
+    {
+      "heading": "落地应用启发",
+      "judgment": "LLM 成本优化与隐私控制成为企业规模化落地的<strong>关键胜负手</strong>。",
+      "evidence": "DoorDash 将 LLM 搜索成本<mark>降低 98%</mark>且不损失准确性；谷歌允许用户<mark>不关闭搜索历史</mark>即可退出 AI 训练，回应隐私关切。",
+      "action": "企业应借鉴 DoorDash 的优化策略（如缓存、模型蒸馏），并重新审视数据采集的合规性，以降低法律风险。"
+    },
+    {
+      "heading": "对国内中小企业的影响",
+      "judgment": "开源模型竞争白热化，中小企业可<strong>低成本获取前沿能力</strong>，但需警惕地缘限制。",
+      "evidence": "Mistral 开源多模态嵌入模型性能<mark>媲美六倍规模系统</mark>；亚马逊开源 Ergo 对标中国模型但<mark>限制转售商超 2000 万美元</mark>；英伟达开源模型主攻 Coding 和 Agent。",
+      "action": "中小企业可基于开源模型快速构建垂直应用，但需关注许可证条款和地缘政治风险，避免依赖单一来源。"
+    }
+  ]
+}
