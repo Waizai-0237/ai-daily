@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 行业每日简报 · 2026-12-05</title>
+<style>
+:root{--bg:#f5f6f8;--bg2:#ffffff;--ink:#14182b;--muted:#5f6478;--rule:#e4e7ee;--accent:#1d39c4;--accent2:#cf1322;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px;}
+header.masthead{background:linear-gradient(180deg,#101426 0%,#1a2040 100%);color:#fff;padding:40px 0;position:relative;}
+header.masthead::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));}
+.masthead h1{font-size:2rem;margin:0 0 10px;font-weight:800;}
+.masthead .meta{font-size:0.95rem;color:#c7cde6;display:flex;gap:12px;flex-wrap:wrap;}
+.masthead .lede{margin-top:15px;font-size:0.98rem;color:#d7dcf0;border-left:3px solid var(--accent2);padding-left:14px;}
+.version{font-family:ui-monospace,SFMono-Regular,monospace;font-size:0.78rem;color:#8a92b2;background:rgba(255,255,255,0.06);padding:1px 8px;border-radius:4px;letter-spacing:0.05em;}
+.toolbar{display:flex;gap:12px;margin-top:16px;align-items:center;}
+.toolbar input{flex:1;padding:10px 16px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.08);color:#fff;font-size:0.9rem;outline:none;transition:border-color .2s;}
+.toolbar input::placeholder{color:#8a92b2;}
+.toolbar input:focus{border-color:var(--accent);}
+.archive-link{color:#9aa3c7;text-decoration:none;font-size:0.85rem;white-space:nowrap;padding:10px 14px;border:1px solid rgba(255,255,255,0.15);border-radius:8px;transition:all .2s;}
+.archive-link:hover{color:#fff;border-color:var(--accent);}
+.weekly-link{color:#9aa3c7;text-decoration:none;font-size:0.85rem;white-space:nowrap;padding:10px 14px;border:1px solid rgba(255,255,255,0.15);border-radius:8px;transition:all .2s;}
+.weekly-link:hover{color:#fff;border-color:var(--accent);}
+main{padding:30px 0;}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.strip .cell{background:var(--bg2);border:1px solid var(--rule);border-radius:10px;padding:18px;text-align:center;}
+.strip .cell .n{font-size:1.8rem;font-weight:800;color:var(--accent);}
+.strip .cell .n.red{color:var(--accent2);}
+.strip .cell .n.gray{color:var(--muted);}
+.cat-chart{background:var(--bg2);border:1px solid var(--rule);border-radius:10px;padding:20px 22px;margin-bottom:24px;}
+.chart-title{font-size:0.85rem;color:var(--muted);font-weight:700;margin-bottom:16px;letter-spacing:0.05em;}
+.chart-body{display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
+.legend{flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 20px;min-width:220px;}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:0.85rem;}
+.legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0;}
+.legend-name{color:var(--ink);flex:1;}
+.legend-pct{color:var(--muted);font-family:ui-monospace,monospace;font-weight:600;}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin:34px 0 18px;}
+.sec-head .num{font-size:0.8rem;font-weight:700;color:#fff;background:var(--accent);padding:3px 10px;border-radius:3px;}
+.sec-head h2{font-size:1.4rem;margin:0;font-weight:800;}
+.card{background:var(--bg2);border:1px solid var(--rule);border-radius:10px;padding:20px;margin-bottom:16px;display:grid;grid-template-columns:46px 1fr;gap:18px;}
+.rank{font-size:1.6rem;font-weight:800;color:var(--rule);text-align:center;}
+.card h3{font-size:1.15rem;margin:0 0 8px;}
+.card .land{margin:10px 0;font-size:0.9rem;color:var(--accent);background:#f0f3ff;border-left:3px solid var(--accent);padding:8px 12px;}
+.card .src{font-size:0.8rem;color:var(--muted);border-top:1px dashed var(--rule);padding-top:8px;margin-top:10px;}
+.badge{font-size:0.72rem;font-weight:700;padding:2px 10px;border-radius:20px;letter-spacing:0.02em;color:#fff;white-space:nowrap;}
+.b-fund{background:#0e7d6b;}
+.b-product{background:#1d39c4;}
+.b-paper{background:#6d28d9;}
+.b-open{background:#c2410c;}
+.b-policy{background:#b42318;}
+.b-bigtech{background:#1a2040;}
+.b-industry{background:#0369a1;}
+.b-community{background:#525252;}
+.b-cn{background:#a21caf;}
+.stars{color:#f5a623 !important;font-size:1.1rem;font-weight:bold;letter-spacing:2px;margin-left:auto;white-space:nowrap;}
+.stars .lbl{color:var(--muted);font-size:0.72rem;margin-right:4px;font-weight:normal;letter-spacing:normal;}
+.topline{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px;}
+.brief{background:var(--bg2);border:1px solid var(--rule);border-radius:10px;padding:14px;margin-bottom:10px;display:flex;gap:12px;}
+.brief .num{font-weight:800;color:var(--accent);width:26px;}
+.trend{background:linear-gradient(135deg,#1a2040 0%,#222a52 100%);color:#eef0fa;border-radius:12px;padding:26px;margin-top:20px;}
+.trend h3{color:#fff;margin:0 0 14px;}
+.trend .angle{margin-bottom:16px;}
+.trend .angle .h{font-size:0.8rem;color:#8ea0e8;font-weight:700;margin-bottom:6px;}
+.trend .angle .judgment{color:#fff;font-size:1.05rem;font-weight:600;margin:8px 0;}
+.trend .angle .evidence{color:#d7dcf0;font-size:0.95rem;margin:6px 0;}
+.trend .angle .action{color:#a7f3d0;font-size:0.9rem;margin:6px 0;padding:8px 12px;background:rgba(16,185,129,0.08);border-radius:6px;}
+@media(max-width:640px){.strip{grid-template-columns:repeat(2,1fr);}.card{grid-template-columns:1fr;}.rank{text-align:left;}}
+</style></head><body>
+<header class="masthead"><div class="wrap">
+<h1>AI 行业每日简报 · 2026-12-05</h1>
+<div class="meta"><span>2026年12月05日</span><span>·</span><span>星期六</span><span>·</span><span class="version">V1.8</span></div>
+<p class="lede">今日AI行业在资本狂热与监管审视的张力中前行。英伟达CEO黄仁勋在参议院听证会上遭遇两党对其对华芯片走私、与特朗普关系及个人丑闻的严厉质询，甚至面临刑事起诉风险，重创其个人与公司公信力；与此同时，台积电宣布追加1000亿美元投资亚利桑那州芯片厂，凸显算力基建的资本洪流仍在加速。OpenAI则因气候污染问题被提交联合国人权理事会投诉，并因限制独立评估机构而引发AI安全治理争议。这些事件共同指向一个核心驱动：AI产业正从技术竞赛阶段进入“合规与信任”竞争阶段，资本虽仍汹涌，但监管压力、地缘政治与公众问责正成为不可忽视的变量。未来1-3个月，头部企业将被迫在透明度、供应链合规与气候责任上投入更多资源，而算力军备竞赛与AI安全治理的脱节可能进一步加剧。整体判断：行业短期仍由资本与算力主导，但信任赤字正在累积，治理能力将成下一阶段分水岭。</p>
+<div class="toolbar">
+<input id="search" type="text" placeholder="🔍 搜索标题、摘要或来源..." />
+<a href="archive/index.html" class="archive-link">📁 历史归档</a>
+<a href="weekly/index.html" class="weekly-link">📅 本周回顾</a>
+</div>
+</div></header>
+<main class="wrap">
+<div class="strip">
+<div class="cell"><div class="n red">3</div><div>5 星事件</div></div>
+<div class="cell"><div class="n">2</div><div>4 星事件</div></div>
+<div class="cell"><div class="n">7</div><div>3 星事件</div></div>
+<div class="cell"><div class="n gray">12</div><div>今日简报条数</div></div>
+</div>
+<div class="cat-chart">
+<div class="chart-title">📊 今日分类分布</div>
+<div class="chart-body">
+<svg viewBox="0 0 160 160" width="160" height="160" style="flex-shrink:0;"><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#eef1f8" stroke-width="22"/><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#b42318" stroke-width="22" stroke-dasharray="86.39 259.18" stroke-dashoffset="0.00" transform="rotate(-90 80.0 80.0)"/><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#0369a1" stroke-width="22" stroke-dasharray="86.39 259.18" stroke-dashoffset="-86.39" transform="rotate(-90 80.0 80.0)"/><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#1d39c4" stroke-width="22" stroke-dasharray="86.39 259.18" stroke-dashoffset="-172.79" transform="rotate(-90 80.0 80.0)"/><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#0e7d6b" stroke-width="22" stroke-dasharray="57.60 287.98" stroke-dashoffset="-259.18" transform="rotate(-90 80.0 80.0)"/><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#1a2040" stroke-width="22" stroke-dasharray="28.80 316.78" stroke-dashoffset="-316.78" transform="rotate(-90 80.0 80.0)"/><text x="80.0" y="78.0" text-anchor="middle" font-size="24" font-weight="800" fill="#14182b">12</text><text x="80.0" y="96.0" text-anchor="middle" font-size="11" fill="#5f6478">条动态</text></svg>
+<div class="legend"><div class="legend-item"><span class="legend-dot" style="background:#b42318"></span><span class="legend-name">政策标准</span><span class="legend-pct">25%</span></div><div class="legend-item"><span class="legend-dot" style="background:#0369a1"></span><span class="legend-name">产业观察</span><span class="legend-pct">25%</span></div><div class="legend-item"><span class="legend-dot" style="background:#1d39c4"></span><span class="legend-name">产品发布</span><span class="legend-pct">25%</span></div><div class="legend-item"><span class="legend-dot" style="background:#0e7d6b"></span><span class="legend-name">融资并购</span><span class="legend-pct">17%</span></div><div class="legend-item"><span class="legend-dot" style="background:#1a2040"></span><span class="legend-name">大厂动态</span><span class="legend-pct">8%</span></div></div>
+</div>
+</div>
+<div class="sec-head"><span class="num">01</span><h2>今日必读</h2></div>
+<article class="card"><div class="rank">01</div><div>
+        <div class="topline"><span class="badge b-policy">政策标准 · 芯片竞争</span><span class="stars"><span class="lbl">影响</span>★★★★★</span></div>
+        <h3>黄仁勋国会作证引发信任危机，英伟达麻烦持续扩大</h3>
+        <p>英伟达CEO黄仁勋在参议院银行委员会为期两天的听证会上，遭到两党议员对其对华芯片走私、与特朗普关系及个人丑闻的严厉质询。其证词非但未能平息争议，反而引发更多质疑，沃伦参议员甚至表示可能向司法部提请刑事起诉。事件已从商业问题升级为政治与法律风险。</p>
+        <p><strong>为何重要：</strong>英伟达公信力受损可能影响其全球供应链与政策游说能力。</p>
+        <p class="land"><strong>落地启发：</strong>企业需加强高管合规培训与地缘政治风险预案。</p>
+        <div class="src">来源：<a href="https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger/" target="_blank">TechCrunch AI</a> / <a href="https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth" target="_blank">The Verge AI</a></div>
+        </div></article><article class="card"><div class="rank">02</div><div>
+        <div class="topline"><span class="badge b-fund">融资并购 · 算力基建</span><span class="stars"><span class="lbl">影响</span>★★★★★</span></div>
+        <h3>台积电追加1000亿美元投资亚利桑那州芯片厂</h3>
+        <p>台积电宣布将其在亚利桑那州的芯片工厂投资增加1000亿美元，以应对全球对先进芯片的旺盛需求。此举是继此前投资后的又一次大规模扩张，凸显算力基建的资本密集度持续上升，也反映地缘政治驱动下的供应链本土化趋势。</p>
+        <p><strong>为何重要：</strong>巨额投资强化美国芯片制造能力，改变全球半导体格局。</p>
+        <p class="land"><strong>落地启发：</strong>关注半导体设备与材料供应商的长期机会。</p>
+        <div class="src">来源：<a href="https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/" target="_blank">TechCrunch AI</a></div>
+        </div></article><article class="card"><div class="rank">03</div><div>
+        <div class="topline"><span class="badge b-policy">政策标准 · 数据合规</span><span class="stars"><span class="lbl">影响</span>★★★★★</span></div>
+        <h3>OpenAI因气候污染面临联合国人权投诉</h3>
+        <p>OpenAI被提交至联合国人权理事会的一份投诉指控其未能防止高能耗AI数据中心对气候变化造成的“人权损害”。投诉估计，到2030年OpenAI的排放量可能相当于一个中等国家。这是AI公司首次因气候问题面临国际人权问责，可能引发连锁反应。</p>
+        <p><strong>为何重要：</strong>AI环境成本首次被提升至人权层面，监管压力升级。</p>
+        <p class="land"><strong>落地启发：</strong>企业需评估AI基础设施的碳足迹并披露环境数据。</p>
+        <div class="src">来源：<a href="https://www.theverge.com/ai-artificial-intelligence/1049817/openai-chatgpt-human-rights-complaint-climate" target="_blank">The Verge AI</a> / <a href="https://www.wired.com/story/new-human-rights-complaint-targets-openais-emissions/" target="_blank">Wired AI</a></div>
+        </div></article><article class="card"><div class="rank">04</div><div>
+        <div class="topline"><span class="badge b-policy">政策标准 · AI 安全</span><span class="stars"><span class="lbl">影响</span>★★★★</span></div>
+        <h3>OpenAI限制独立评估机构，Apollo Research高管发声</h3>
+        <p>OpenAI在其实验室内部接待独立评估机构的试点项目已遭遇投诉。Apollo Research高管指出，OpenAI正在限制独立评估者的工作。这引发了对AI安全治理透明度的担忧，尤其是在模型能力快速提升的背景下，独立监督的有效性受到质疑。</p>
+        <p><strong>为何重要：</strong>独立评估受限可能削弱AI安全外部监督的公信力。</p>
+        <p class="land"><strong>落地启发：</strong>AI公司应平衡商业机密与安全透明度，建立可信评估机制。</p>
+        <div class="src">来源：<a href="https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/" target="_blank">TechCrunch AI</a></div>
+        </div></article><article class="card"><div class="rank">05</div><div>
+        <div class="topline"><span class="badge b-industry">产业观察 · 资本流向</span><span class="stars"><span class="lbl">影响</span>★★★★</span></div>
+        <h3>全球最富有投资者将AI置于其最高风险未来押注的核心</h3>
+        <p>全球最富有的投资者正将AI作为其最具风险性的未来投资的核心。同时，阿里巴巴的Qwen3.8-27B成为Hugging Face上最受欢迎的模型，欧盟联合八家主要企业启动芯片与工业AI计划以追赶中美。这些事件显示资本与政策正双轮驱动AI竞赛。</p>
+        <p><strong>为何重要：</strong>顶级资本的风险偏好指向AI长期泡沫与机遇并存。</p>
+        <p class="land"><strong>落地启发：</strong>投资者需关注AI资产估值与地缘政策风险。</p>
+        <div class="src">来源：<a href="https://the-decoder.com/worlds-wealthiest-investors-are-putting-ai-at-the-center-of-their-riskiest-future-bets/" target="_blank">The Decoder</a></div>
+        </div></article><div class="sec-head"><span class="num">02</span><h2>今日简报</h2></div><div class="brief"><div class="num">01</div><div>
+        <strong>OpenAI扩大加州政府AI访问权限</strong><br>
+        加州合格州和地方机构可免月费使用ChatGPT Enterprise，使用费减半。 <a href="https://openai.com/index/expanding-ai-access-california-government" target="_blank">[OpenAI Blog]</a>
+        </div></div><div class="brief"><div class="num">02</div><div>
+        <strong>奥特曼与马斯克握手言和，Grok Build重获全系GPT-6</strong><br>
+        奥特曼与马斯克关系缓和，Grok Build重新获得全系GPT-6模型支持。 <a href="https://www.qbitai.com/2026/12/515018.html" target="_blank">[量子位]</a>
+        </div></div><div class="brief"><div class="num">03</div><div>
+        <strong>豆包工作AI同事上线，进通讯录、走审批</strong><br>
+        豆包推出团队共用的AI同事，可进入通讯录并参与审批流程。 <a href="https://www.qbitai.com/2026/12/514978.html" target="_blank">[量子位]</a>
+        </div></div><div class="brief"><div class="num">04</div><div>
+        <strong>开源中国完成D轮融资，筑牢开发者底座</strong><br>
+        国内头部科技创新基础设施服务商开源中国完成D轮融资。 <a href="https://www.qbitai.com/2026/12/514932.html" target="_blank">[量子位]</a>
+        </div></div><div class="brief"><div class="num">05</div><div>
+        <strong>Black Forest Labs发布FLUX 3.1 Image，三秒编辑百万像素图像起价0.015美元</strong><br>
+        FLUX 3.1 Image可在三秒内生成或编辑100万像素图像，支持高达1600万像素。 <a href="https://the-decoder.com/black-forest-labs-launches-flux-3-1-image-with-three-second-1-megapixel-edits-starting-at-0-015/" target="_blank">[The Decoder]</a>
+        </div></div><div class="brief"><div class="num">06</div><div>
+        <strong>DoorDash系统遭自动化AI工具黑客攻击</strong><br>
+        DoorDash数据泄露，黑客使用自动化AI工具攻击，暴露用户地址和联系方式。 <a href="https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach" target="_blank">[The Verge AI]</a>
+        </div></div><div class="brief"><div class="num">07</div><div>
+        <strong>高盛发现AI取代美国就业的首批迹象</strong><br>
+        高盛报告显示AI已开始对美国就业市场产生初步替代效应。 <a href="https://finance.yahoo.com/markets/article/goldman-sachs-is-seeing-the-first-signs-of-ai-taking-american-jobs-191438734.html" target="_blank">[Hacker News AI]</a>
+        </div></div><div class="sec-head"><span class="num">03</span><h2>今日趋势点评</h2></div><div class="trend"><div class="angle">
+        <div class="h">行业大势</div>
+        <p class="judgment">AI产业正从<strong>技术竞赛</strong>转向<strong>合规与信任竞争</strong>。</p>
+        <p class="evidence">英伟达CEO黄仁勋因芯片走私和公信力问题在参议院遭两党质询，面临刑事起诉风险；<mark>OpenAI因气候污染被提交联合国人权理事会投诉</mark>；同时<mark>OpenAI限制独立评估机构</mark>引发安全治理争议。</p>
+        <p class="action"><strong>💡 建议：</strong>企业应设立专门的AI合规与伦理团队，提前应对监管审查。</p>
+        </div><div class="angle">
+        <div class="h">落地应用启发</div>
+        <p class="judgment">AI智能体正从<strong>个人工具</strong>向<strong>团队协作与生产系统</strong>渗透。</p>
+        <p class="evidence">豆包推出团队共用的AI同事，可进入通讯录并参与审批流程；<mark>Sierra使用Codex在两天内完成三个月的工作</mark>；AICon北京2026聚焦Agent落地生产的真问题。</p>
+        <p class="action"><strong>💡 建议：</strong>开发者应关注多智能体协作框架与工作流集成，企业可试点AI同事模式。</p>
+        </div><div class="angle">
+        <div class="h">对国内中小企业的影响</div>
+        <p class="judgment">算力成本与芯片供应仍是<strong>中小企业AI应用的主要瓶颈</strong>。</p>
+        <p class="evidence"><mark>台积电追加1000亿美元投资亚利桑那州芯片厂</mark>，反映全球芯片需求旺盛；TechCrunch指出AI代理的最大障碍是支付算力费用；<mark>欧盟联合八家企业启动芯片与工业AI计划</mark>以追赶中美。</p>
+        <p class="action"><strong>💡 建议：</strong>中小企业可关注云端AI服务的弹性算力方案，或参与开源模型生态降低依赖。</p>
+        </div></div></main>
+<script>
+(function(){
+  // 搜索过滤
+  const input = document.getElementById('search');
+  if (input) {
+    input.addEventListener('input', function(e) {
+      const q = e.target.value.toLowerCase().trim();
+      document.querySelectorAll('.card, .brief').forEach(function(el) {
+        const match = !q || el.innerText.toLowerCase().includes(q);
+        el.style.display = match ? '' : 'none';
+      });
+    });
+  }
+  
+  // 归档页面动态调整返回链接
+  document.querySelectorAll('.archive-link').forEach(function(el) {
+    if (window.location.pathname.indexOf('/archive/') !== -1) {
+      el.href = 'index.html';
+      el.textContent = '📁 归档目录';
+    }
+  });
+})();
+</script>
+</body></html>
