@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 行业每日简报 · 2026-12-06</title>
+<style>
+:root{--bg:#f5f6f8;--bg2:#ffffff;--ink:#14182b;--muted:#5f6478;--rule:#e4e7ee;--accent:#1d39c4;--accent2:#cf1322;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px;}
+header.masthead{background:linear-gradient(180deg,#101426 0%,#1a2040 100%);color:#fff;padding:40px 0;position:relative;}
+header.masthead::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));}
+.masthead h1{font-size:2rem;margin:0 0 10px;font-weight:800;}
+.masthead .meta{font-size:0.95rem;color:#c7cde6;display:flex;gap:12px;flex-wrap:wrap;}
+.masthead .lede{margin-top:15px;font-size:0.98rem;color:#d7dcf0;border-left:3px solid var(--accent2);padding-left:14px;}
+.version{font-family:ui-monospace,SFMono-Regular,monospace;font-size:0.78rem;color:#8a92b2;background:rgba(255,255,255,0.06);padding:1px 8px;border-radius:4px;letter-spacing:0.05em;}
+.toolbar{display:flex;gap:12px;margin-top:16px;align-items:center;}
+.toolbar input{flex:1;padding:10px 16px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.08);color:#fff;font-size:0.9rem;outline:none;transition:border-color .2s;}
+.toolbar input::placeholder{color:#8a92b2;}
+.toolbar input:focus{border-color:var(--accent);}
+.archive-link{color:#9aa3c7;text-decoration:none;font-size:0.85rem;white-space:nowrap;padding:10px 14px;border:1px solid rgba(255,255,255,0.15);border-radius:8px;transition:all .2s;}
+.archive-link:hover{color:#fff;border-color:var(--accent);}
+.weekly-link{color:#9aa3c7;text-decoration:none;font-size:0.85rem;white-space:nowrap;padding:10px 14px;border:1px solid rgba(255,255,255,0.15);border-radius:8px;transition:all .2s;}
+.weekly-link:hover{color:#fff;border-color:var(--accent);}
+main{padding:30px 0;}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.strip .cell{background:var(--bg2);border:1px solid var(--rule);border-radius:10px;padding:18px;text-align:center;}
+.strip .cell .n{font-size:1.8rem;font-weight:800;color:var(--accent);}
+.strip .cell .n.red{color:var(--accent2);}
+.strip .cell .n.gray{color:var(--muted);}
+.cat-chart{background:var(--bg2);border:1px solid var(--rule);border-radius:10px;padding:20px 22px;margin-bottom:24px;}
+.chart-title{font-size:0.85rem;color:var(--muted);font-weight:700;margin-bottom:16px;letter-spacing:0.05em;}
+.chart-body{display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
+.legend{flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 20px;min-width:220px;}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:0.85rem;}
+.legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0;}
+.legend-name{color:var(--ink);flex:1;}
+.legend-pct{color:var(--muted);font-family:ui-monospace,monospace;font-weight:600;}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin:34px 0 18px;}
+.sec-head .num{font-size:0.8rem;font-weight:700;color:#fff;background:var(--accent);padding:3px 10px;border-radius:3px;}
+.sec-head h2{font-size:1.4rem;margin:0;font-weight:800;}
+.card{background:var(--bg2);border:1px solid var(--rule);border-radius:10px;padding:20px;margin-bottom:16px;display:grid;grid-template-columns:46px 1fr;gap:18px;}
+.rank{font-size:1.6rem;font-weight:800;color:var(--rule);text-align:center;}
+.card h3{font-size:1.15rem;margin:0 0 8px;}
+.card .land{margin:10px 0;font-size:0.9rem;color:var(--accent);background:#f0f3ff;border-left:3px solid var(--accent);padding:8px 12px;}
+.card .src{font-size:0.8rem;color:var(--muted);border-top:1px dashed var(--rule);padding-top:8px;margin-top:10px;}
+.badge{font-size:0.72rem;font-weight:700;padding:2px 10px;border-radius:20px;letter-spacing:0.02em;color:#fff;white-space:nowrap;}
+.b-fund{background:#0e7d6b;}
+.b-product{background:#1d39c4;}
+.b-paper{background:#6d28d9;}
+.b-open{background:#c2410c;}
+.b-policy{background:#b42318;}
+.b-bigtech{background:#1a2040;}
+.b-industry{background:#0369a1;}
+.b-community{background:#525252;}
+.b-cn{background:#a21caf;}
+.stars{color:#f5a623 !important;font-size:1.1rem;font-weight:bold;letter-spacing:2px;margin-left:auto;white-space:nowrap;}
+.stars .lbl{color:var(--muted);font-size:0.72rem;margin-right:4px;font-weight:normal;letter-spacing:normal;}
+.topline{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px;}
+.brief{background:var(--bg2);border:1px solid var(--rule);border-radius:10px;padding:14px;margin-bottom:10px;display:flex;gap:12px;}
+.brief .num{font-weight:800;color:var(--accent);width:26px;}
+.trend{background:linear-gradient(135deg,#1a2040 0%,#222a52 100%);color:#eef0fa;border-radius:12px;padding:26px;margin-top:20px;}
+.trend h3{color:#fff;margin:0 0 14px;}
+.trend .angle{margin-bottom:16px;}
+.trend .angle .h{font-size:0.8rem;color:#8ea0e8;font-weight:700;margin-bottom:6px;}
+.trend .angle .judgment{color:#fff;font-size:1.05rem;font-weight:600;margin:8px 0;}
+.trend .angle .evidence{color:#d7dcf0;font-size:0.95rem;margin:6px 0;}
+.trend .angle .action{color:#a7f3d0;font-size:0.9rem;margin:6px 0;padding:8px 12px;background:rgba(16,185,129,0.08);border-radius:6px;}
+@media(max-width:640px){.strip{grid-template-columns:repeat(2,1fr);}.card{grid-template-columns:1fr;}.rank{text-align:left;}}
+</style></head><body>
+<header class="masthead"><div class="wrap">
+<h1>AI 行业每日简报 · 2026-12-06</h1>
+<div class="meta"><span>2026年12月06日</span><span>·</span><span>星期日</span><span>·</span><span class="version">V1.8</span></div>
+<p class="lede">今日AI行业呈现技术突破与治理压力并行的态势。一方面，DeepSeek提出循环Transformer架构，仅用4张GPU即可循环8轮，大幅降低算力门槛；Anthropic公开Claude预训练loss曲线，显示实际算力消耗远低预期，模型效率优化成为新焦点。另一方面，Nvidia CEO黄仁勋在国会听证会上频繁表示“不记得”，并因SEC文件承认“高层基调”问题，引发市场对AI芯片巨头治理的担忧；同时，NSA建议立即过渡到抗量子加密，而AI相关加密恐慌谣言四起，安全与合规压力骤增。这些事件共同指向一个核心驱动：AI行业正从粗放式算力竞赛转向效率与治理并重的新阶段。资本层面，OpenAI年化收入约500亿美元但增长停滞，TSMC追加1000亿美元投资亚利桑那工厂，显示资本仍在向基础设施倾斜，但更注重可持续性。未来1-3个月，我们预计模型效率优化将加速，监管审查将更频繁，企业需在创新与合规间寻找平衡。整体判断：AI行业进入“精耕细作”期，技术突破与治理风险交织，投资者应关注效率领先且治理透明的企业。</p>
+<div class="toolbar">
+<input id="search" type="text" placeholder="🔍 搜索标题、摘要或来源..." />
+<a href="archive/index.html" class="archive-link">📁 历史归档</a>
+<a href="weekly/index.html" class="weekly-link">📅 本周回顾</a>
+</div>
+</div></header>
+<main class="wrap">
+<div class="strip">
+<div class="cell"><div class="n red">4</div><div>5 星事件</div></div>
+<div class="cell"><div class="n">1</div><div>4 星事件</div></div>
+<div class="cell"><div class="n">8</div><div>3 星事件</div></div>
+<div class="cell"><div class="n gray">13</div><div>今日简报条数</div></div>
+</div>
+<div class="cat-chart">
+<div class="chart-title">📊 今日分类分布</div>
+<div class="chart-body">
+<svg viewBox="0 0 160 160" width="160" height="160" style="flex-shrink:0;"><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#eef1f8" stroke-width="22"/><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#0369a1" stroke-width="22" stroke-dasharray="106.33 239.24" stroke-dashoffset="0.00" transform="rotate(-90 80.0 80.0)"/><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#b42318" stroke-width="22" stroke-dasharray="79.75 265.83" stroke-dashoffset="-106.33" transform="rotate(-90 80.0 80.0)"/><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#1d39c4" stroke-width="22" stroke-dasharray="53.17 292.41" stroke-dashoffset="-186.08" transform="rotate(-90 80.0 80.0)"/><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#6d28d9" stroke-width="22" stroke-dasharray="26.58 318.99" stroke-dashoffset="-239.24" transform="rotate(-90 80.0 80.0)"/><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#1a2040" stroke-width="22" stroke-dasharray="26.58 318.99" stroke-dashoffset="-265.83" transform="rotate(-90 80.0 80.0)"/><circle cx="80.0" cy="80.0" r="55" fill="none" stroke="#0e7d6b" stroke-width="22" stroke-dasharray="26.58 318.99" stroke-dashoffset="-292.41" transform="rotate(-90 80.0 80.0)"/><text x="80.0" y="78.0" text-anchor="middle" font-size="24" font-weight="800" fill="#14182b">13</text><text x="80.0" y="96.0" text-anchor="middle" font-size="11" fill="#5f6478">条动态</text></svg>
+<div class="legend"><div class="legend-item"><span class="legend-dot" style="background:#0369a1"></span><span class="legend-name">产业观察</span><span class="legend-pct">31%</span></div><div class="legend-item"><span class="legend-dot" style="background:#b42318"></span><span class="legend-name">政策标准</span><span class="legend-pct">23%</span></div><div class="legend-item"><span class="legend-dot" style="background:#1d39c4"></span><span class="legend-name">产品发布</span><span class="legend-pct">15%</span></div><div class="legend-item"><span class="legend-dot" style="background:#6d28d9"></span><span class="legend-name">技术论文</span><span class="legend-pct">8%</span></div><div class="legend-item"><span class="legend-dot" style="background:#1a2040"></span><span class="legend-name">大厂动态</span><span class="legend-pct">8%</span></div><div class="legend-item"><span class="legend-dot" style="background:#0e7d6b"></span><span class="legend-name">融资并购</span><span class="legend-pct">8%</span></div></div>
+</div>
+</div>
+<div class="sec-head"><span class="num">01</span><h2>今日必读</h2></div>
+<article class="card"><div class="rank">01</div><div>
+        <div class="topline"><span class="badge b-paper">技术论文 · 模型架构</span><span class="stars"><span class="lbl">影响</span>★★★★★</span></div>
+        <h3>DeepSeek爆改成循环Transformer！4张GPU就能循环8轮</h3>
+        <p>DeepSeek提出将循环机制引入Transformer编码器，仅用4张GPU即可完成8轮循环，显著降低算力需求。该架构有望提升模型效率，为资源有限的研究者提供新思路。</p>
+        <p><strong>为何重要：</strong>降低算力门槛，推动模型架构创新。</p>
+        <p class="land"><strong>落地启发：</strong>关注循环Transformer在长上下文任务中的潜力，探索轻量化部署。</p>
+        <div class="src">来源：<a href="https://www.qbitai.com/2026/12/515552.html" target="_blank">量子位</a></div>
+        </div></article><article class="card"><div class="rank">02</div><div>
+        <div class="topline"><span class="badge b-bigtech">大厂动态 · 模型训练</span><span class="stars"><span class="lbl">影响</span>★★★★★</span></div>
+        <h3>Claude预训练loss曲线公开！烧掉的算力远低预期</h3>
+        <p>Anthropic公开历代Claude的预训练loss曲线，显示实际算力消耗低于行业预期，表明模型效率优化取得进展。此举或推动行业更透明地披露训练成本。</p>
+        <p><strong>为何重要：</strong>揭示模型效率提升，影响算力投资决策。</p>
+        <p class="land"><strong>落地启发：</strong>重新评估算力需求，关注高效训练方法。</p>
+        <div class="src">来源：<a href="https://www.qbitai.com/2026/12/515539.html" target="_blank">量子位</a></div>
+        </div></article><article class="card"><div class="rank">03</div><div>
+        <div class="topline"><span class="badge b-policy">政策标准 · 公司治理</span><span class="stars"><span class="lbl">影响</span>★★★★★</span></div>
+        <h3>黄仁勋国会作证：138次“不记得”，122次“不知道”</h3>
+        <p>Nvidia CEO黄仁勋在国会听证会上频繁表示“不记得”和“不知道”，试图解释芯片走私问题，但效果适得其反。事件引发对Nvidia治理和监管风险的担忧。</p>
+        <p><strong>为何重要：</strong>巨头治理问题可能引发监管连锁反应。</p>
+        <p class="land"><strong>落地启发：</strong>关注Nvidia供应链合规风险，评估对AI芯片市场的影响。</p>
+        <div class="src">来源：<a href="https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/" target="_blank">TechCrunch AI</a> / <a href="https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth" target="_blank">The Verge AI</a></div>
+        </div></article><article class="card"><div class="rank">04</div><div>
+        <div class="topline"><span class="badge b-fund">融资并购 · 算力基建</span><span class="stars"><span class="lbl">影响</span>★★★★★</span></div>
+        <h3>TSMC追加1000亿美元投资亚利桑那工厂，因芯片需求旺盛</h3>
+        <p>TSMC宣布追加1000亿美元投资美国亚利桑那州芯片工厂，以满足全球对AI芯片的强劲需求。此举将强化美国本土芯片制造能力，影响全球供应链格局。</p>
+        <p><strong>为何重要：</strong>巨额投资凸显芯片战略地位。</p>
+        <p class="land"><strong>落地启发：</strong>关注半导体设备及材料供应商机会。</p>
+        <div class="src">来源：<a href="https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/" target="_blank">TechCrunch AI</a></div>
+        </div></article><article class="card"><div class="rank">05</div><div>
+        <div class="topline"><span class="badge b-policy">产业观察 · AI安全</span><span class="stars"><span class="lbl">影响</span>★★★★</span></div>
+        <h3>DoorDash系统遭自动化AI工具黑客攻击，四国用户数据泄露</h3>
+        <p>DoorDash确认黑客使用自动化AI工具发动攻击，导致四国用户地址和联系方式泄露。事件凸显AI双刃剑效应，企业需加强AI驱动的安全防御。</p>
+        <p><strong>为何重要：</strong>AI攻击工具化，安全威胁升级。</p>
+        <p class="land"><strong>落地启发：</strong>部署AI安全监测，定期进行渗透测试。</p>
+        <div class="src">来源：<a href="https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach" target="_blank">The Verge AI</a> / <a href="https://the-decoder.com/doordash-confirms-hackers-used-ai-tools-to-breach-customer-data-across-four-countries/" target="_blank">The Decoder</a></div>
+        </div></article><div class="sec-head"><span class="num">02</span><h2>今日简报</h2></div><div class="brief"><div class="num">01</div><div>
+        <strong>OpenAI扩大加州政府AI访问，提供ChatGPT Enterprise优惠</strong><br>
+        加州合格州和地方机构可免月费使用ChatGPT Enterprise，使用费减半。 <a href="https://openai.com/index/expanding-ai-access-california-government" target="_blank">[OpenAI Blog]</a>
+        </div></div><div class="brief"><div class="num">02</div><div>
+        <strong>奥数金牌进入15B模型时代！国产开源MiniCPM5手机可跑</strong><br>
+        国产开源模型MiniCPM5-15B-A2.5B实现奥数金牌水平，可在手机端运行。 <a href="https://www.qbitai.com/2026/12/515458.html" target="_blank">[量子位]</a>
+        </div></div><div class="brief"><div class="num">03</div><div>
+        <strong>OpenAI年化收入约500亿美元，但季度增长停滞</strong><br>
+        OpenAI年化收入达500亿美元，但季度增长停滞，新模型计费问题待解。 <a href="https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/" target="_blank">[TechCrunch AI]</a>
+        </div></div><div class="brief"><div class="num">04</div><div>
+        <strong>OpenAI限制独立评估者，Apollo Research高管抱怨</strong><br>
+        OpenAI的独立评估试点遇阻，被指限制评估者访问。 <a href="https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/" target="_blank">[TechCrunch AI]</a>
+        </div></div><div class="brief"><div class="num">05</div><div>
+        <strong>NSA建议立即过渡到抗量子加密，专家解读</strong><br>
+        NSA发布指南建议立即向抗量子加密迁移，但表述模糊引发猜测。 <a href="https://arstechnica.com/security/2026/12/nsa-advises-immediate-transition-to-quantum-safe-crypto-what-you-should-know/" target="_blank">[Ars Technica AI]</a>
+        </div></div><div class="brief"><div class="num">06</div><div>
+        <strong>中国AI开发者转向Google Gemini 4进行蒸馏，因Anthropic和OpenAI收紧模型</strong><br>
+        中国开发者开始针对Gemini 4进行模型蒸馏，以应对其他模型访问限制。 <a href="https://the-decoder.com/chinese-ai-developers-target-googles-gemini-4-for-distillation-after-anthropic-and-openai-lock-down-their-models/" target="_blank">[The Decoder]</a>
+        </div></div><div class="brief"><div class="num">07</div><div>
+        <strong>AI Coding狂飙，离企业生产力还有多远？</strong><br>
+        探讨AI编程工具在企业中的实际生产力提升与挑战。 <a href="https://www.leiphone.com/category/industrycloud/07ou3rKkY1WtBUZ1.html" target="_blank">[AI 科技评论]</a>
+        </div></div><div class="brief"><div class="num">08</div><div>
+        <strong>即梦上线全新桌面客户端，提供一站式AI创作体验</strong><br>
+        即梦AI推出桌面客户端，面向专业视频创作者，支持多任务批量生成。 <a href="https://www.leiphone.com/category/industrynews/w6xYSxHw91tx0Ixj.html" target="_blank">[AI 科技评论]</a>
+        </div></div><div class="sec-head"><span class="num">03</span><h2>今日趋势点评</h2></div><div class="trend"><div class="angle">
+        <div class="h">行业大势</div>
+        <p class="judgment">AI行业正从<strong>算力军备竞赛</strong>转向<strong>效率与治理并重</strong>的新阶段。</p>
+        <p class="evidence">今日<mark>DeepSeek循环Transformer仅需4张GPU</mark>，<mark>Anthropic公开Claude训练算力远低预期</mark>，显示效率优化成为焦点；同时<mark>黄仁勋国会作证风波</mark>和<mark>NSA抗量子加密建议</mark>凸显治理压力。</p>
+        <p class="action"><strong>💡 建议：</strong>企业应加大模型效率研发投入，同时建立合规与安全团队，以应对日益严格的监管环境。</p>
+        </div><div class="angle">
+        <div class="h">落地应用启发</div>
+        <p class="judgment">AI安全事件频发，<strong>主动防御</strong>成为企业刚需。</p>
+        <p class="evidence"><mark>DoorDash遭AI工具黑客攻击</mark>导致四国数据泄露，<mark>YouTube打击全AI歌曲</mark>并添加声音模仿检测，显示AI滥用风险上升。</p>
+        <p class="action"><strong>💡 建议：</strong>开发者应集成AI安全监测工具，定期进行红队测试；企业需制定AI使用政策，防范自动化攻击。</p>
+        </div><div class="angle">
+        <div class="h">对国内中小企业的影响</div>
+        <p class="judgment">开源模型<strong>性能提升与成本下降</strong>，为中小企业带来新机遇。</p>
+        <p class="evidence"><mark>MiniCPM5-15B实现奥数金牌水平且手机可跑</mark>，<mark>MiniMax M4任务成本降低一半以上</mark>，<mark>DeepSeek架构降低算力门槛</mark>，使得中小企业能以更低成本部署先进AI。</p>
+        <p class="action"><strong>💡 建议：</strong>中小企业可关注开源模型微调，结合业务场景快速落地，避免盲目追求大模型。</p>
+        </div></div></main>
+<script>
+(function(){
+  // 搜索过滤
+  const input = document.getElementById('search');
+  if (input) {
+    input.addEventListener('input', function(e) {
+      const q = e.target.value.toLowerCase().trim();
+      document.querySelectorAll('.card, .brief').forEach(function(el) {
+        const match = !q || el.innerText.toLowerCase().includes(q);
+        el.style.display = match ? '' : 'none';
+      });
+    });
+  }
+  
+  // 归档页面动态调整返回链接
+  document.querySelectorAll('.archive-link').forEach(function(el) {
+    if (window.location.pathname.indexOf('/archive/') !== -1) {
+      el.href = 'index.html';
+      el.textContent = '📁 归档目录';
+    }
+  });
+})();
+</script>
+</body></html>
