@@ -6,7 +6,8 @@ import feedparser, yaml
 from openai import OpenAI
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "1.8"  # 每次有新功能时手动 +0.1
+VERSION = "1.9"  # 每次有新功能时手动 +0.1
+SITE_URL = "https://waizai-0237.github.io/ai-daily"
 ARCHIVE_DIR = ROOT / "docs" / "archive"
 CONFIG_PATH = ROOT / "config" / "feeds.yaml"
 DATA_PATH   = ROOT / "data" / "articles.json"
@@ -1034,21 +1035,59 @@ import smtplib
 from email.mime.text import MIMEText
 from email.header import Header
 
-def send_email(summary_data, now):
-    """通过 QQ 邮箱 SMTP 发送日报摘要邮件"""
+def _mail_targets():
+    """读取邮件配置，未配置则返回 None"""
     user = os.environ.get("QQ_EMAIL_USER")
     auth_code = os.environ.get("QQ_EMAIL_AUTH_CODE")
     mail_to = os.environ.get("MAIL_TO")
-    
     if not user or not auth_code or not mail_to:
         print("[mail] 未配置 QQ_EMAIL_USER / QQ_EMAIL_AUTH_CODE / MAIL_TO，跳过邮件发送")
+        return None
+    return user, auth_code, mail_to
+
+
+def _send_mail(subject, html_body):
+    """通过 QQ 邮箱 SMTP 发送一封 HTML 邮件"""
+    targets = _mail_targets()
+    if not targets:
         return
-    
-    print(f"[mail] 发件人: {user} 收件人: {mail_to}")
-    
+    user, auth_code, mail_to = targets
+    print(f"[mail] 发件人: {user} 收件人: {mail_to} 主题: {subject}")
+    msg = MIMEText(html_body, "html", "utf-8")
+    msg["Subject"] = Header(subject, "utf-8")
+    msg["From"] = user
+    msg["To"] = mail_to
+    try:
+        server = smtplib.SMTP_SSL("smtp.qq.com", 465, timeout=30)
+        server.login(user, auth_code)
+        server.sendmail(user, [mail_to], msg.as_string())
+        server.quit()
+        print(f"[mail] 发送成功 → {mail_to}")
+    except Exception as e:
+        print(f"[mail] 发送失败: {e}")
+
+
+def _fix_tags(s):
+    """把 AI 输出里被转义的 strong/mark 还原成真实标签"""
+    return (str(s or "")
+            .replace("&lt;strong&gt;", "<strong>").replace("&lt;/strong&gt;", "</strong>")
+            .replace("&lt;mark&gt;", "<mark>").replace("&lt;/mark&gt;", "</mark>"))
+
+
+def _paragraphs_html(text):
+    """把概述文本按换行拆成段落 HTML"""
+    raw = (text or "").replace('\\n', '\n')
+    return "".join(
+        f'<p style="margin:0 0 12px;color:#2b3147;font-size:14px;line-height:1.8;">{p.strip()}</p>'
+        for p in raw.split("\n") if p.strip()
+    )
+
+
+def send_email(summary_data, now):
+    """通过 QQ 邮箱 SMTP 发送日报摘要邮件"""
     headline = summary_data.get("headline", "今日无重要动态")
     must_read = summary_data.get("must_read", [])
-    
+
     # 组装邮件 HTML
     items_html = ""
     for i, item in enumerate(must_read[:5]):
@@ -1059,7 +1098,7 @@ def send_email(summary_data, now):
           <p style="margin:0;color:#1d39c4;font-size:13px;"><strong>落地启发：</strong>{item.get('actionable_insight','')}</p>
         </div>
         """
-    
+
     html_body = f"""
     <div style="max-width:680px;margin:0 auto;font-family:'PingFang SC','Microsoft YaHei',sans-serif;">
       <div style="background:linear-gradient(180deg,#101426 0%,#1a2040 100%);color:#fff;padding:32px 24px;border-radius:12px 12px 0 0;">
@@ -1071,28 +1110,14 @@ def send_email(summary_data, now):
         <h2 style="font-size:16px;color:#1a2040;border-bottom:2px solid #e4e7ee;padding-bottom:8px;">📌 今日必读</h2>
         {items_html}
         <div style="text-align:center;margin-top:24px;">
-          <a href="https://waizai-0237.github.io/ai-daily/" style="display:inline-block;padding:12px 28px;background:#1d39c4;color:#fff;text-decoration:none;border-radius:8px;font-weight:600;">查看完整日报 →</a>
+          <a href="{SITE_URL}/" style="display:inline-block;padding:12px 28px;background:#1d39c4;color:#fff;text-decoration:none;border-radius:8px;font-weight:600;">查看完整日报 →</a>
         </div>
       </div>
       <div style="text-align:center;padding:20px;color:#8a90a6;font-size:12px;">AI Industry Daily Briefing · V{VERSION}</div>
     </div>
     """
-    
-    # 构造邮件
-    msg = MIMEText(html_body, "html", "utf-8")
-    msg["Subject"] = Header(f"AI 日报 · {now.strftime('%m-%d')} · {headline[:30]}...", "utf-8")
-    msg["From"] = user
-    msg["To"] = mail_to
-    
-    try:
-        # QQ 邮箱 SMTP 服务器
-        server = smtplib.SMTP_SSL("smtp.qq.com", 465, timeout=30)
-        server.login(user, auth_code)
-        server.sendmail(user, [mail_to], msg.as_string())
-        server.quit()
-        print(f"[mail] 发送成功 → {mail_to}")
-    except Exception as e:
-        print(f"[mail] 发送失败 {e}")
+
+    _send_mail(f"AI 日报 · {now.strftime('%m-%d')} · {headline[:30]}...", html_body)
 
 def render_weekly_summary(now):
     """每周一生成上周的深度周报"""
@@ -1130,6 +1155,13 @@ def render_weekly_summary(now):
     weekly_dir.mkdir(parents=True, exist_ok=True)
     (weekly_dir / f"W{week_number}.html").write_text(html, encoding="utf-8")
     print(f"[weekly-summary] 已生成 W{week_number}.html")
+    return {
+        "data": weekly_data,
+        "start": week_dates[0],
+        "end": week_dates[-1],
+        "week": week_number,
+        "path": f"weekly/W{week_number}.html",
+    }
 
 def summarize_monthly(daily_data):
     """调用 AI 生成月报分析"""
@@ -1198,6 +1230,142 @@ def render_monthly_summary(now):
     monthly_dir.mkdir(parents=True, exist_ok=True)
     (monthly_dir / f"{last_month_str}.html").write_text(html, encoding="utf-8")
     print(f"[monthly-summary] 已生成 {last_month_str}.html")
+    return {
+        "data": monthly_data_res,
+        "month": last_month_str,
+        "path": f"monthly/{last_month_str}.html",
+    }
+
+
+def send_weekly_email(info, now):
+    """通过 QQ 邮箱 SMTP 发送周报邮件"""
+    w = info["data"]
+    week_num = info["week"]
+    start, end = info["start"], info["end"]
+    title = w.get("title", "本周回顾")
+
+    overview_html = _paragraphs_html(w.get("overview", ""))
+
+    themes_html = ""
+    for t in w.get("key_themes", []):
+        themes_html += f"""
+        <div style="margin:0 0 14px;padding:14px 16px;background:#f8f9fc;border-radius:8px;border-left:3px solid #1d39c4;">
+          <div style="font-size:15px;font-weight:700;color:#14182b;margin-bottom:6px;">{t.get('theme','')}</div>
+          <p style="margin:0 0 6px;color:#2b3147;font-size:14px;line-height:1.7;">{t.get('summary','')}</p>
+          <p style="margin:0;color:#5f6478;font-size:13px;line-height:1.6;"><strong>证据：</strong>{t.get('evidence','')}</p>
+        </div>"""
+
+    events_html = ""
+    for e in w.get("top_events", []):
+        events_html += f"""
+        <div style="margin:0 0 10px;padding:12px 16px;border:1px solid #e4e7ee;border-radius:8px;">
+          <div style="font-size:12px;color:#1d39c4;font-family:monospace;font-weight:700;">{e.get('date','')}</div>
+          <div style="font-size:14px;font-weight:700;color:#14182b;margin:2px 0 4px;">{e.get('title','')}</div>
+          <div style="font-size:13px;color:#5f6478;line-height:1.6;">{e.get('why','')}</div>
+        </div>"""
+
+    trends_html = ""
+    for t in w.get("trends", []):
+        trends_html += f"""
+        <div style="margin:0 0 12px;padding:16px;background:#1a2040;border-radius:10px;">
+          <div style="font-size:12px;color:#8ea0e8;font-weight:700;margin-bottom:4px;">{t.get('heading','')}</div>
+          <div style="font-size:15px;color:#fff;font-weight:600;margin-bottom:6px;">{_fix_tags(t.get('judgment',''))}</div>
+          <div style="font-size:13px;color:#d7dcf0;line-height:1.7;">{_fix_tags(t.get('evidence',''))}</div>
+          <div style="margin-top:8px;font-size:13px;color:#a7f3d0;">🔮 下周预判：{t.get('outlook','')}</div>
+        </div>"""
+
+    link = f"{SITE_URL}/{info['path']}"
+
+    html_body = f"""
+    <div style="max-width:680px;margin:0 auto;font-family:'PingFang SC','Microsoft YaHei',sans-serif;">
+      <div style="background:linear-gradient(180deg,#101426 0%,#1a2040 100%);color:#fff;padding:32px 24px;border-radius:12px 12px 0 0;">
+        <div style="font-size:12px;letter-spacing:0.2em;color:#9aa3c7;margin-bottom:8px;">AI INDUSTRY WEEKLY</div>
+        <h1 style="margin:0 0 10px;font-size:22px;">AI 行业周报 · W{week_num}</h1>
+        <p style="margin:0;color:#c7cde6;font-size:14px;">{start} 至 {end} · {title}</p>
+      </div>
+      <div style="background:#fff;padding:24px;border:1px solid #e4e7ee;border-top:none;">
+        <h2 style="font-size:16px;color:#1a2040;border-bottom:2px solid #e4e7ee;padding-bottom:8px;">📖 本周综述</h2>
+        {overview_html}
+        <h2 style="font-size:16px;color:#1a2040;border-bottom:2px solid #e4e7ee;padding-bottom:8px;margin-top:24px;">🎯 核心主题</h2>
+        {themes_html}
+        <h2 style="font-size:16px;color:#1a2040;border-bottom:2px solid #e4e7ee;padding-bottom:8px;margin-top:24px;">📅 本周大事记</h2>
+        {events_html}
+        <h2 style="font-size:16px;color:#1a2040;border-bottom:2px solid #e4e7ee;padding-bottom:8px;margin-top:24px;">📈 趋势判断</h2>
+        {trends_html}
+        <div style="text-align:center;margin-top:24px;">
+          <a href="{link}" style="display:inline-block;padding:12px 28px;background:#1d39c4;color:#fff;text-decoration:none;border-radius:8px;font-weight:600;">查看完整周报 →</a>
+        </div>
+      </div>
+      <div style="text-align:center;padding:20px;color:#8a90a6;font-size:12px;">AI Industry Weekly · V{VERSION}</div>
+    </div>
+    """
+
+    _send_mail(f"AI 周报 · W{week_num} · {title}", html_body)
+
+
+def send_monthly_email(info, now):
+    """通过 QQ 邮箱 SMTP 发送月报邮件"""
+    w = info["data"]
+    month_str = info["month"]
+    title = w.get("title", "本月回顾")
+
+    overview_html = _paragraphs_html(w.get("overview", ""))
+
+    themes_html = ""
+    for t in w.get("key_themes", []):
+        themes_html += f"""
+        <div style="margin:0 0 14px;padding:14px 16px;background:#f8f9fc;border-radius:8px;border-left:3px solid #1d39c4;">
+          <div style="font-size:15px;font-weight:700;color:#14182b;margin-bottom:6px;">{t.get('theme','')}</div>
+          <p style="margin:0 0 6px;color:#2b3147;font-size:14px;line-height:1.7;">{t.get('summary','')}</p>
+          <p style="margin:0;color:#5f6478;font-size:13px;line-height:1.6;"><strong>证据：</strong>{t.get('evidence','')}</p>
+        </div>"""
+
+    events_html = ""
+    for e in w.get("top_events", []):
+        events_html += f"""
+        <div style="margin:0 0 10px;padding:12px 16px;border:1px solid #e4e7ee;border-radius:8px;">
+          <div style="font-size:12px;color:#1d39c4;font-family:monospace;font-weight:700;">{e.get('date','')}</div>
+          <div style="font-size:14px;font-weight:700;color:#14182b;margin:2px 0 4px;">{e.get('title','')}</div>
+          <div style="font-size:13px;color:#5f6478;line-height:1.6;">{e.get('why','')}</div>
+        </div>"""
+
+    trends_html = ""
+    for t in w.get("trends", []):
+        trends_html += f"""
+        <div style="margin:0 0 12px;padding:16px;background:#1a2040;border-radius:10px;">
+          <div style="font-size:12px;color:#8ea0e8;font-weight:700;margin-bottom:4px;">{t.get('heading','')}</div>
+          <div style="font-size:15px;color:#fff;font-weight:600;margin-bottom:6px;">{_fix_tags(t.get('judgment',''))}</div>
+          <div style="font-size:13px;color:#d7dcf0;line-height:1.7;">{_fix_tags(t.get('evidence',''))}</div>
+          <div style="margin-top:8px;font-size:13px;color:#a7f3d0;">🔮 未来预判：{t.get('outlook','')}</div>
+        </div>"""
+
+    link = f"{SITE_URL}/{info['path']}"
+
+    html_body = f"""
+    <div style="max-width:680px;margin:0 auto;font-family:'PingFang SC','Microsoft YaHei',sans-serif;">
+      <div style="background:linear-gradient(180deg,#101426 0%,#1a2040 100%);color:#fff;padding:32px 24px;border-radius:12px 12px 0 0;">
+        <div style="font-size:12px;letter-spacing:0.2em;color:#9aa3c7;margin-bottom:8px;">AI INDUSTRY MONTHLY</div>
+        <h1 style="margin:0 0 10px;font-size:22px;">AI 行业月报 · {month_str}</h1>
+        <p style="margin:0;color:#c7cde6;font-size:14px;">{title}</p>
+      </div>
+      <div style="background:#fff;padding:24px;border:1px solid #e4e7ee;border-top:none;">
+        <h2 style="font-size:16px;color:#1a2040;border-bottom:2px solid #e4e7ee;padding-bottom:8px;">📖 本月综述</h2>
+        {overview_html}
+        <h2 style="font-size:16px;color:#1a2040;border-bottom:2px solid #e4e7ee;padding-bottom:8px;margin-top:24px;">🎯 核心主题</h2>
+        {themes_html}
+        <h2 style="font-size:16px;color:#1a2040;border-bottom:2px solid #e4e7ee;padding-bottom:8px;margin-top:24px;">📅 本月大事记</h2>
+        {events_html}
+        <h2 style="font-size:16px;color:#1a2040;border-bottom:2px solid #e4e7ee;padding-bottom:8px;margin-top:24px;">📈 趋势判断</h2>
+        {trends_html}
+        <div style="text-align:center;margin-top:24px;">
+          <a href="{link}" style="display:inline-block;padding:12px 28px;background:#1d39c4;color:#fff;text-decoration:none;border-radius:8px;font-weight:600;">查看完整月报 →</a>
+        </div>
+      </div>
+      <div style="text-align:center;padding:20px;color:#8a90a6;font-size:12px;">AI Industry Monthly · V{VERSION}</div>
+    </div>
+    """
+
+    _send_mail(f"AI 月报 · {month_str} · {title}", html_body)
 
 
 def main():
@@ -1237,11 +1405,19 @@ def main():
     daily_path.write_text(json.dumps(summary_data, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[data] 已保存每日数据 {daily_path.name}")
     
-    # 7. 生成周报（仅周一触发）
-    render_weekly_summary(now)
-    render_monthly_summary(now)
+    # 7. 生成周报（仅周一触发）/ 月报（仅每月 1 号触发）
+    weekly_info = render_weekly_summary(now)
+    monthly_info = render_monthly_summary(now)
     
-    send_email(summary_data, now)
+    # 8. 发送邮件（SEND_EMAIL 为空时跳过，例如 push 触发的构建）
+    if os.environ.get("SEND_EMAIL", "1").strip().lower() not in ("", "0", "false", "no"):
+        send_email(summary_data, now)
+        if weekly_info:
+            send_weekly_email(weekly_info, now)
+        if monthly_info:
+            send_monthly_email(monthly_info, now)
+    else:
+        print("[mail] SEND_EMAIL 关闭，跳过本次邮件发送")
     print(f"[done] 生成完毕")
 
 
