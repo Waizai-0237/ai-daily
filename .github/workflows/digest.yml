@@ -2,11 +2,11 @@ name: ai-news-digest
 
 on:
   schedule:
-    - cron: '0 1,9,17 * * *'   # UTC时间，对应北京时间 9:00 / 17:00 / 次日 1:00
+    - cron: '0 2 * * *'   # UTC时间 02:00，对应北京时间 10:00（每天一次）
   workflow_dispatch:          # 允许你在网页上手动点击运行
   push:
     branches: [main]
-    paths: ['config/**', 'scripts/**']  # 当你修改配置或代码时自动运行
+    paths: ['config/**', 'scripts/**']  # 当你修改配置或代码时自动运行（不发送邮件）
 
 permissions:
   contents: write             # 允许机器人把生成好的HTML自动存回仓库
@@ -24,6 +24,7 @@ jobs:
       - name: Build
         env:
           TZ: Asia/Shanghai
+          SEND_EMAIL: ${{ github.event_name != 'push' && '1' || '' }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
           LLM_MODEL: ${{ vars.LLM_MODEL }}
